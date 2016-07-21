@@ -1,3 +1,5 @@
+In header [&lt;tarsier/maskDisk.hpp&gt;](../blob/master/source/maskDisk.hpp).
+
 MaskDisk propagates only the events within the specified disk.
 
 The class is defined as:
