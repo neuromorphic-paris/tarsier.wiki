@@ -1,3 +1,5 @@
+In header [&lt;tarsier/shiftX.hpp&gt;](../blob/master/source/shiftX.hpp).
+
 ShiftX translates the event's `x` property in a horizontal axis.
 
 The class is defined as:
