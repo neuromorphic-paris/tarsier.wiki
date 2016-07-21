@@ -1,6 +1,6 @@
 In header [&lt;tarsier/stitch.hpp&gt;](../blob/master/source/stitch.hpp).
 
-Stitch produces events when two threshold crossings are received from the same pixel.
+`tarsier::Stitch` produces events when two threshold crossings are received from the same pixel.
 
 The class is defined as:
 
