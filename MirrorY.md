@@ -10,6 +10,9 @@ namespace tarsier {
     class MirrorY {
         public:
             MirrorY(std::size_t height, HandleEvent handleEvent);
+
+            /// operator() handles an event.
+            virtual void operator()(Event event);
     };
 }
 ```
