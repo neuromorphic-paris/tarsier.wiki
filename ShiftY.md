@@ -1,6 +1,6 @@
 In header [&lt;tarsier/shiftY.hpp&gt;](../blob/master/source/shiftY.hpp).
 
-ShiftY translates the event's `y` property in a vertical axis.
+`tarsier::ShiftY` translates the event's `y` property in a vertical axis.
 
 The class is defined as:
 
