@@ -1,3 +1,5 @@
+In header [&lt;tarsier/mirrorX.hpp&gt;](../blob/master/source/mirrorX.hpp).
+
 MirrorX reflects the event's `x` property in a vertical axis.
 
 The class is defined as:
