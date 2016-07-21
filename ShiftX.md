@@ -10,6 +10,9 @@ namespace tarsier {
     class ShiftX {
         public:
             ShiftX(std::size_t width, int64_t shift, HandleEvent handleEvent);
+
+            /// operator() handles an event.
+            virtual void operator()(Event event);
     };
 }
 ```
