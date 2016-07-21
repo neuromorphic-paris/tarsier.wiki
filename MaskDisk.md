@@ -10,6 +10,9 @@ namespace tarsier {
     class MaskDisk {
         public:
             MaskDisk(std::pair<std::size_t, std::size_t> center, double radius, HandleEvent handleEvent);
+
+            /// operator() handles an event.
+            virtual void operator()(Event event);
     };
 }
 ```
