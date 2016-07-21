@@ -10,6 +10,9 @@ namespace tarsier {
     class Stitch {
         public:
             Stitch(std::pair<std::size_t, std::size_t> size, EventFromThresholdCrossing eventFromThresholdCrossing, HandleEvent handleEvent);
+
+            /// operator() handles a threshold crossing.
+            virtual void operator()(ThresholdCrossing thresholdCrossing);
     };
 }
 ```
