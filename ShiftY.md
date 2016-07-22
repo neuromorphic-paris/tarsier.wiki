@@ -2,8 +2,6 @@ In header [&lt;tarsier/shiftY.hpp&gt;](../blob/master/source/shiftY.hpp).
 
 `tarsier::ShiftY` translates the event's `y` property in a vertical axis.
 
-The class is defined as:
-
 ```cpp
 namespace tarsier {
     template <typename Event, typename HandleEvent>
