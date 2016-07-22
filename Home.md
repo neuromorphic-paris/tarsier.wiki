@@ -7,6 +7,7 @@ The following pages contain the documentation, meant for advanced users looking 
 - [[MaskDisk]]
 - [[MirrorX]]
 - [[MirrorY]]
+- [[Replicate]]
 - [[ShiftX]]
 - [[ShiftY]]
 - [[Stitch]]
