@@ -2,8 +2,6 @@ In header [&lt;tarsier/mirrorX.hpp&gt;](../blob/master/source/mirrorX.hpp).
 
 `tarsier::MirrorX` reflects the event's `x` property in a vertical axis.
 
-The class is defined as:
-
 ```cpp
 namespace tarsier {
     template <typename Event, typename HandleEvent>
