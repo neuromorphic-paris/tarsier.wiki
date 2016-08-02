@@ -4,10 +4,11 @@ The following pages contain user guides, recommended as a starting point to unde
 
 The following pages contain the documentation, meant for advanced users looking for specific information:
 
-- [[MaskDisk]]
 - [[MirrorX]]
 - [[MirrorY]]
 - [[Replicate]]
+- [[SelectDisk]]
+- [[SelectRectangle]]
 - [[ShiftX]]
 - [[ShiftY]]
 - [[Stitch]]
