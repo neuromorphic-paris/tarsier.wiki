@@ -7,7 +7,7 @@ namespace tarsier {
     template <typename ThresholdCrossing, typename Event, typename EventFromThresholdCrossing, typename HandleEvent>
     class Stitch {
         public:
-            Stitch(std::pair<std::size_t, std::size_t> size, EventFromThresholdCrossing eventFromThresholdCrossing, HandleEvent handleEvent);
+            Stitch(std::size_t width, std::size_t height, EventFromThresholdCrossing eventFromThresholdCrossing, HandleEvent handleEvent);
 
             /// operator() handles a threshold crossing.
             virtual void operator()(ThresholdCrossing thresholdCrossing);
@@ -19,7 +19,8 @@ namespace tarsier {
 - `Event` is the output type.
 - `EventFromThresholdCrossing` creates an event from a threshold crossing and the time difference between two threshold crossings. The expression `eventFromThresholdCrossing(const ThresholdCrossing& secondThresholdCrossing, uint64_t timeDelta)`must be valid and return an `Event`.
 - `HandlEvent` is the event handler. The expression `handleEvent(event)`, where `event` is an `Event`, must be valid.
-- `size` is the pixel array size. As an example, if `x` is in the range `[0, 303]` and `y` is in the range `[0, 239]`, `size` must be `std::pair<std::size_t, std::size_t>(304, 240)`.
+- `width` is the pixel array width. As an example, if `x` is in the range `[0, 303]`, `width`must be `304`.
+- `height` is the pixel array height. As an example, if `y` is in the range `[0, 239]`, `width`must be `240`.
 
 `ThresholdCrossing` and `Event` must be specified when using `make_stitch`:
 
@@ -38,7 +39,8 @@ struct Event {
 }
 
 auto stitch = make_stitch<ThresholdCrossing, Event>(
-    std::make_pair(304, 240), 
+    304, 
+    240, 
     [](const ThresholdCrossing& secondThresholdCrossing, uint64_t timeDelta) {
         return Event{secondThresholdCrossing.x, secondThresholdCrossing.y, timeDelta};
     },
