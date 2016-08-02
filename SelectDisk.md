@@ -1,15 +1,15 @@
-In header [&lt;tarsier/maskDisk.hpp&gt;](../blob/master/source/maskDisk.hpp).
+In header [&lt;tarsier/selectDisk.hpp&gt;](../blob/master/source/selectDisk.hpp).
 
-`tarsier::MaskDisk` propagates only the events within the specified disk.
+`tarsier::SelectDisk` propagates only the events within the specified disk.
 
 The class is defined as:
 
 ```cpp
 namespace tarsier {
     template <typename Event, typename HandleEvent>
-    class MaskDisk {
+    class SelectDisk {
         public:
-            MaskDisk(std::pair<std::size_t, std::size_t> center, double radius, HandleEvent handleEvent);
+            SelectDisk(double centerX, double centerY, double radius, HandleEvent handleEvent);
 
             /// operator() handles an event.
             virtual void operator()(Event event);
@@ -19,10 +19,11 @@ namespace tarsier {
 
 - `Event` is the input type. It must have at least the properties `x` and `y`.
 - `HandlEvent` is the event handler. The expression `handleEvent(event)`, where `event` is an `Event`, must be valid.
-- `center` is the disk center in the same referential as `x` and `y`.
+- `centerX` is the disk center's x coordinate.
+- `centerX` is the disk center's y coordinate.
 - `radius` is the disk radius.
 
-`Event` must be specified when using `make_maskDisk`:
+`Event` must be specified when using `make_selectDisk`:
 
 ```cpp
 struct Event {
@@ -30,7 +31,7 @@ struct Event {
     std::size_t y;
 }
 
-auto maskDisk = tarsier::make_maskDisk<Event>(std::make_pair(152, 120), 100, [](Event event) {
+auto selectDisk = tarsier::make_selectDisk<Event>(152, 120, 100, [](Event event) {
     // do something with event
 });
 ```
