@@ -17,7 +17,7 @@ namespace tarsier {
 
 - `Event` is the input type. It must have at least the property `y`.
 - `HandlEvent` is the event handler. The expression `handleEvent(event)`, where `event` is an `Event`, must be valid.
-- `height` is the highest `y` possible plus one. As an example, if `y` is in the range `[0, 239]`, then `height` must be 240.
+- `height` is the highest `y` possible plus one. As an example, if `y` is in the range `[0, 239]`, then `height` must be `240`.
 - `shift` is the amount added to each event's `y` property (it can be negative). If the resulting value is outside the range `[0, height - 1]`, the event is not propagated.
 
 `Event` must be specified when using `make_shiftY`:
