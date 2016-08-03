@@ -30,7 +30,7 @@ struct Event {
     std::size_t x;
     std::size_t y;
     int64_t timestamp;
-}
+};
 
 auto maskIsolated = tarsier::make_maskIsolated<Event>(304, 240, 10000, [](Event event) {
     // do something with event
