@@ -21,7 +21,7 @@ namespace tarsier {
 `Event` must be specified when using `make_replicate`:
 
 ```cpp
-struct Event {}
+struct Event {};
 
 auto replicate = tarsier::make_replicate<Event>(
     [](Event event) {
