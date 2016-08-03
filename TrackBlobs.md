@@ -104,7 +104,7 @@ struct Event {
 
 auto trackBlobs = tarsier::make_trackBlobs<Event>(
 
-    [](Event event) {
+    [](std::size_t id, const tarsier::Blob& blob) {
         // do something with event
     }
 );
