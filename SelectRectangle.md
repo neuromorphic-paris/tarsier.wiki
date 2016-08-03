@@ -30,7 +30,7 @@ namespace tarsier {
 struct Event {
     std::size_t x;
     std::size_t y;
-}
+};
 
 auto selectRectangle = tarsier::make_selectRectangle<Event>(50, 50, 204, 140, [](Event event) {
     // do something with event
