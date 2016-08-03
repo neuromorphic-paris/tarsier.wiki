@@ -18,7 +18,7 @@ namespace tarsier {
 ```
 
 - `Event` is the input type. It must have at least the properties `x` and `y`.
-- `HandlEvent` is the event handler. The expression `handleEvent(event)`, where `event` is an `Event`, must be valid.
+- `HandleEvent` is the event handler. The expression `handleEvent(event)`, where `event` is an `Event`, must be valid.
 - `left` is the rectangle's left side coordinate along the horizontal axis.
 - `bottom` is the rectangle's bottom side coordinate along the vertical axis.
 - `width` is the rectangle width.
