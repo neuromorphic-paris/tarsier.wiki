@@ -29,7 +29,7 @@ namespace tarsier {
 struct Event {
     std::size_t x;
     std::size_t y;
-}
+};
 
 auto selectDisk = tarsier::make_selectDisk<Event>(152, 120, 100, [](Event event) {
     // do something with event
