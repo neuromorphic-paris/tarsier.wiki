@@ -18,7 +18,7 @@ namespace tarsier {
 ```
 
 - `Event` is the input type. It must have at least the properties `x` and `y`.
-- `HandlEvent` is the event handler. The expression `handleEvent(event)`, where `event` is an `Event`, must be valid.
+- `HandleEvent` is the event handler. The expression `handleEvent(event)`, where `event` is an `Event`, must be valid.
 - `centerX` is the disk center's x coordinate.
 - `centerX` is the disk center's y coordinate.
 - `radius` is the disk radius.
