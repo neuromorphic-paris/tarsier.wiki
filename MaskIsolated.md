@@ -19,20 +19,20 @@ namespace tarsier {
 
 - `Event` is the input type. It must have at least the properties `x`, `y` and `timestamp`.
 - `HandlEvent` is the event handler. The expression `handleEvent(event)`, where `event` is an `Event`, must be valid.
-- `width` is the rectangle's left side coordinate along the horizontal axis.
-- `bottom` is the rectangle's bottom side coordinate along the vertical axis.
-- `width` is the rectangle width.
-- `height` is the rectangle height.
+- `width` is the pixel array width. As an example, if `x` is in the range `[0, 303]`, `width`must be `304`.
+- `height` is the pixel array height. As an example, if `y` is in the range `[0, 239]`, `width`must be `240`.
+- `decay` is the maximum timestamp difference between two neighboring events for the second to be propagated.
 
-`Event` must be specified when using `make_selectRectangle`:
+`Event` must be specified when using `make_maskIsolated`:
 
 ```cpp
 struct Event {
     std::size_t x;
     std::size_t y;
+    int64_t timestamp;
 }
 
-auto selectRectangle = tarsier::make_selectRectangle<Event>(50, 50, 204, 140, [](Event event) {
+auto maskIsolated = tarsier::make_maskIsolated<Event>(304, 240, 10000, [](Event event) {
     // do something with event
 });
 ```
