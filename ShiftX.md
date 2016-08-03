@@ -25,7 +25,7 @@ namespace tarsier {
 ```cpp
 struct Event {
     std::size_t x;
-}
+};
 
 auto mirrorX = tarsier::make_shiftX<Event>(304, -10, [](Event event) {
     // do something with event
