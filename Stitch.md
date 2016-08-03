@@ -18,7 +18,7 @@ namespace tarsier {
 - `ThresholdCrossing` is the input type. It must have at least the properties `x`, `y`, `timestamp` and `isSecond`.
 - `Event` is the output type.
 - `EventFromThresholdCrossing` creates an event from a threshold crossing and the time difference between two threshold crossings. The expression `eventFromThresholdCrossing(const ThresholdCrossing& secondThresholdCrossing, uint64_t timeDelta)`must be valid and return an `Event`.
-- `HandlEvent` is the event handler. The expression `handleEvent(event)`, where `event` is an `Event`, must be valid.
+- `HandleEvent` is the event handler. The expression `handleEvent(event)`, where `event` is an `Event`, must be valid.
 - `width` is the pixel array width. As an example, if `x` is in the range `[0, 303]`, `width`must be `304`.
 - `height` is the pixel array height. As an example, if `y` is in the range `[0, 239]`, `width`must be `240`.
 
