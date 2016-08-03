@@ -35,11 +35,10 @@ namespace tarsier {
         typename HandlePromotedBlob,
         typename HandleUpdatedBlob,
         typename HandleDemotedBlob,
-        typename HandleDeletedBlob,
         typename HandlePromotedHiddenBlob,
         typename HandleUpdatedHiddenBlob,
         typename HandleDemotedHiddenBlob,
-        typename HandleDeletedHiddenBlob
+        typename HandleDeletedBlob
     >
     class TrackBlobs {
         public:
@@ -60,11 +59,10 @@ namespace tarsier {
                 HandlePromotedBlob handlePromotedBlob,
                 HandleUpdatedBlob handleUpdatedBlob,
                 HandleDemotedBlob handleDemotedBlob,
-                HandleDeletedBlob handleDeletedBlob,
                 HandlePromotedHiddenBlob handlePromotedHiddenBlob,
                 HandleUpdatedHiddenBlob handleUpdatedHiddenBlob,
                 HandleDemotedHiddenBlob handleDemotedHiddenBlob,
-                HandleDeletedHiddenBlob handleDeletedHiddenBlob
+                HandleDeletedBlob handleDeletedBlob
             );
 
             /// operator() handles an event.
@@ -74,27 +72,28 @@ namespace tarsier {
 ```
 
 - `Event` is the input type. It must have at least the properties `x`, `y` and `timestamp`.
-- `HandlEvent` is the event handler. The expression `handleEvent(event)`, where `event` is an `Event`, must be valid.
+- `HandlePromotedBlob` handles a blob created on the visible layer or moved from the hidden layer to the visible layer. The expression `handlePromotedBlob(std::size_t id, const tarsier::Blob& blob)`, where `id` is a unique number identifying the blob, must be valid.
+- `HandleUpdatedBlob` handles a change in a visible blob. The expression `handleUpdatedBlob(std::size_t id, const tarsier::Blob& blob)`, where `id` is a unique number identifying the blob, must be valid.
+- `HandleDemotedBlob` handles a blob moved from the visible layer to the hidden layer. The expression `handleDemotedBlob(std::size_t id, const tarsier::Blob& blob)`, where `id` is a unique number identifying the blob, must be valid.
+- `HandlePromotedHiddenBlob` handles a blob created on the hidden layer or moved from the visible layer to the hidden layer. The expression `handlePromotedHiddenBlob(std::size_t id, const tarsier::Blob& blob)`, where `id` is a unique number identifying the blob, must be valid.
+- `HandleUpdatedHiddenBlob` handles a change in a hidden blob. The expression `handleUpdatedHiddenBlob(std::size_t id, const tarsier::Blob& blob)`, where `id` is a unique number identifying the blob, must be valid.
+- `HandleDemotedHiddenBlob` handles a blob moved from the hidden layer to the visible layer. The expression `handleDemotedHiddenBlob(std::size_t id, const tarsier::Blob& blob)`, where `id` is a unique number identifying the blob, must be valid.
+- `HandleDeletedBlob` handles a blob removed from any layer. The expression `handleDeletedBlob(std::size_t id, const tarsier::Blob& blob)`, where `id` is a unique number identifying the blob, must be valid.
+- `initialBlobs`
+- `initialTimestamp`
+- `activityDecay`
+- `minimumProbability`
+- `promotionActivity`
+- `deletionActivity`
+- `meanInertia`
+- `covarianceInertia`
+- `repulsionStrength`
+- `repulsionLength`
+- `attractionStrength`
+- `attractionResetDistance`
+- `pairwiseCalculationsToSkip`
 
-- `initialBlobs` 
-
-
-                int64_t initialTimestamp,
-                double activityDecay,
-                double minimumProbability,
-                double promotionActivity,
-                double deletionActivity,
-                double meanInertia,
-                double covarianceInertia,
-                double repulsionStrength,
-                double repulsionLength,
-                double attractionStrength,
-                double attractionResetDistance,
-
-
-- `decay` is the maximum timestamp difference between two neighboring events for the second to be propagated.
-
-`Event` must be specified when using `make_maskIsolated`:
+`Event` must be specified when using `make_trackBlobs`:
 
 ```cpp
 struct Event {
@@ -103,7 +102,10 @@ struct Event {
     int64_t timestamp;
 };
 
-auto maskIsolated = tarsier::make_maskIsolated<Event>(304, 240, 10000, [](Event event) {
-    // do something with event
-});
+auto trackBlobs = tarsier::make_trackBlobs<Event>(
+
+    [](Event event) {
+        // do something with event
+    }
+);
 ```
