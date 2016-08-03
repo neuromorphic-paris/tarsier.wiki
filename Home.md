@@ -13,3 +13,4 @@ The following pages contain the documentation, meant for advanced users looking 
 - [[ShiftX]]
 - [[ShiftY]]
 - [[Stitch]]
+- [[TrackBlobs]]
