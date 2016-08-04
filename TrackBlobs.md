@@ -1,5 +1,7 @@
 In header [&lt;tarsier/trackBlobs.hpp&gt;](../blob/master/source/trackBlobs.hpp).
 
+Implemented from [Asynchronous Event-Based Multikernel Algorithm for High-Speed Visual Features Tracking, Lagorce et Al.](http://ieeexplore.ieee.org/xpl/articleDetails.jsp?arnumber=6899691).
+
 `tarsier::TrackBlobs` tracks the incoming events with gaussian blobs. It uses `tarsier::Blob` objects, defined as:
 
 ```cpp
@@ -79,7 +81,7 @@ namespace tarsier {
 - `HandleUpdatedHiddenBlob` handles a change in a hidden blob. The expression `handleUpdatedHiddenBlob(std::size_t id, const tarsier::Blob& blob)`, where `id` is a unique number identifying the blob, must be valid.
 - `HandleDemotedHiddenBlob` handles a blob moved from the hidden layer to the visible layer. The expression `handleDemotedHiddenBlob(std::size_t id, const tarsier::Blob& blob)`, where `id` is a unique number identifying the blob, must be valid.
 - `HandleDeletedBlob` handles a blob removed from any layer. The expression `handleDeletedBlob(std::size_t id, const tarsier::Blob& blob)`, where `id` is a unique number identifying the blob, must be valid.
-- `initialBlobs`
+- `initialBlobs` contains the initial blobs, that will be used as generators for active trackers.
 - `initialTimestamp`
 - `activityDecay`
 - `minimumProbability`
