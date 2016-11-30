@@ -42,16 +42,16 @@ namespace tarsier {
 - `homography` is the homography matrix used to transform each event. The computation realized by the filter is equivalent to (in pseudo code):
 
 ```
-let v1 be a 3-by-1 column vector
-v1[0] <- event.x
-v1[1] <- event.y
-v1[2] <- 1
-v1 <- homography * v1
-v1[0] <- round(v1[0] / v1[2])
-v1[1] <- round(v1[1] / v1[2])
-if v1[0] is positive and smaller than width and v1[1] is positive and smaller than height then
-    event.x <- v1[0]
-    event.y <- v1[1]
+let vector be a 3-by-1 column vector
+vector[0] <- event.x
+vector[1] <- event.y
+vector[2] <- 1
+vector <- homography * vector
+vector[0] <- round(vector[0] / vector[2])
+vector[1] <- round(vector[1] / vector[2])
+if vector[0] is positive and smaller than width and vector[1] is positive and smaller than height then
+    event.x <- vector[0]
+    event.y <- vector[1]
     handleEvent(event)
 end
 ```
