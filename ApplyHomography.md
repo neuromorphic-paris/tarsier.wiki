@@ -20,6 +20,8 @@ namespace tarsier {
 }
 ```
 
+The class tarsier::ApplyHomography is defined as:
+
 ```cpp
 namespace tarsier {
     template <typename Event, typename HandleEvent>
