@@ -39,14 +39,14 @@ namespace tarsier {
 - `HandlEvent` is the event handler. The expression `handleEvent(event)`, where `event` is an `Event`, must be valid.
 - `width` is the highest `x` possible plus one. As an example, if `x` is in the range `[0, 303]`, then `width` must be `304`.
 - `height` is the highest `y` possible plus one. As an example, if `y` is in the range `[0, 239]`, then `height` must be `240`.
-- `homography` is the homography used to transform each event. The computation realized by the filter is equivalent to (in pseudo code):
+- `homography` is the homography matrix used to transform each event. The computation realized by the filter is equivalent to (in pseudo code):
 
 ```
 let v1 be a 3-by-1 column vector
 v1[0] <- event.x
 v1[1] <- event.y
 v1[2] <- 1
-v1 <- H * v1, where H is the tomography's matrix
+v1 <- homography * v1
 v1[0] <- round(v1[0] / v1[2])
 v1[1] <- round(v1[1] / v1[2])
 if v1[0] is positive and smaller than width and v1[1] is positive and smaller than height then
