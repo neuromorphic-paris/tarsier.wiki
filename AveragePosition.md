@@ -50,7 +50,7 @@ struct Event {
     std::size_t y;
 };
 
-auto selectRectangle = tarsier::make_averagePosition<Event>(0.5, 10, [](tarsier::Position position) {
+auto averagePosition = tarsier::make_averagePosition<Event>(0.5, 10, [](tarsier::Position position) {
     // do something with position
 });
 ```
