@@ -36,7 +36,7 @@ namespace tarsier {
 ```
 
 - `Event` is the input type. It must have at least the properties `x` and `y`.
-- `HandlePosition` is the position handler. The expression `handlePosition(position)`, where `position` is a `Position`, must be valid.
+- `HandlePosition` is the position handler. The expression `handlePosition(position)`, where `position` is a `tarsier::Position`, must be valid.
 - `inertia` must be in the range [0, 1]. The mean position's components are updated with the rule `newComponent = inertia * oldComponent + (1 - inertia) * eventComponent`.
 - `eventsToReceive` is the number of events that must be received before the first position is dispatched. It allows for a better initialization.
 
