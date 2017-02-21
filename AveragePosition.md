@@ -1,4 +1,4 @@
-`tarsier::AveragePosition` implements a moving mean algorithm to compute the mean position of the given events. It generates `tarsier::Position` objects, defined as:
+`tarsier::AveragePosition` calculates the average position of the given events. An exponential event-wise decay is used as weight. It generates `tarsier::Position` objects, defined as:
 
 ```cpp
 namespace tarsier {
@@ -17,4 +17,20 @@ namespace tarsier {
 }
 ```
 
-The class `tarsier::TrackBlobs` is defined as:
+The class `tarsier::AveragePostion` is defined as:
+
+```cpp
+namespace tarsier {
+
+    /// AveragePosition calculates the average position of the given events.
+    /// An exponential event-wise decay is used as weight.
+    template <typename Event, typename HandlePosition>
+    class AveragePosition {
+        public:
+            AveragePosition(double inertia, std::size_t eventsToReceive, HandlePosition handlePosition);
+
+            /// operator() handles an event.
+            virtual void operator()(Event event);
+    };
+}
+```
