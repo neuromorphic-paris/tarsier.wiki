@@ -74,13 +74,13 @@ namespace tarsier {
 ```
 
 - `Event` is the input type. It must have at least the properties `x`, `y` and `timestamp`.
-- `HandlePromotedBlob` handles a blob created on the visible layer or moved from the hidden layer to the visible layer. The expression `handlePromotedBlob(std::size_t id, const tarsier::Blob& blob)`, where `id` is a unique number identifying the blob, must be valid.
-- `HandleUpdatedBlob` handles a change in a visible blob. The expression `handleUpdatedBlob(std::size_t id, const tarsier::Blob& blob)`, where `id` is a unique number identifying the blob, must be valid.
-- `HandleDemotedBlob` handles a blob moved from the visible layer to the hidden layer. The expression `handleDemotedBlob(std::size_t id, const tarsier::Blob& blob)`, where `id` is a unique number identifying the blob, must be valid.
-- `HandlePromotedHiddenBlob` handles a blob created on the hidden layer or moved from the visible layer to the hidden layer. The expression `handlePromotedHiddenBlob(std::size_t id, const tarsier::Blob& blob)`, where `id` is a unique number identifying the blob, must be valid.
-- `HandleUpdatedHiddenBlob` handles a change in a hidden blob. The expression `handleUpdatedHiddenBlob(std::size_t id, const tarsier::Blob& blob)`, where `id` is a unique number identifying the blob, must be valid.
-- `HandleDemotedHiddenBlob` handles a blob moved from the hidden layer to the visible layer. The expression `handleDemotedHiddenBlob(std::size_t id, const tarsier::Blob& blob)`, where `id` is a unique number identifying the blob, must be valid.
-- `HandleDeletedBlob` handles a blob removed from any layer. The expression `handleDeletedBlob(std::size_t id, const tarsier::Blob& blob)`, where `id` is a unique number identifying the blob, must be valid.
+- `HandlePromotedBlob` handles a blob created on the visible layer or moved from the hidden layer to the visible layer. The expression `handlePromotedBlob(id, blob)`, where `id` is a unique number identifying the blob and blob a `tarsier::Blob`, must be valid.
+- `HandleUpdatedBlob` handles a change in a visible blob. The expression `handleUpdatedBlob(id, blob)`, where `id` is a unique number identifying the blob and blob a `tarsier::Blob`, must be valid.
+- `HandleDemotedBlob` handles a blob moved from the visible layer to the hidden layer. The expression `handleDemotedBlob(id, blob)`, where `id` is a unique number identifying the blob and blob a `tarsier::Blob`, must be valid.
+- `HandlePromotedHiddenBlob` handles a blob created on the hidden layer or moved from the visible layer to the hidden layer. The expression `handlePromotedHiddenBlob(id, blob)`, where `id` is a unique number identifying the blob and blob a `tarsier::Blob`, must be valid.
+- `HandleUpdatedHiddenBlob` handles a change in a hidden blob. The expression `handleUpdatedHiddenBlob(id, blob)`, where `id` is a unique number identifying the blob and blob a `tarsier::Blob`, must be valid.
+- `HandleDemotedHiddenBlob` handles a blob moved from the hidden layer to the visible layer. The expression `handleDemotedHiddenBlob(id, blob)`, where `id` is a unique number identifying the blob and blob a `tarsier::Blob`, must be valid.
+- `HandleDeletedBlob` handles a blob removed from any layer. The expression `handleDeletedBlob(id, blob)`, where `id` is a unique number identifying the blob and blob a `tarsier::Blob`, must be valid.
 - `initialBlobs` contains the initial trackers, that will be used as generators for active trackers.
 - `initialTimestamp` is the initial timestamp used to compute activity decays.
 - `activityDecay` is the  activity decay time constant.
@@ -131,25 +131,25 @@ auto trackBlobs = tarsier::make_trackBlobs<Event>(
      0.05, // attractionStrength
       100, // attractionResetDistance
     10000, // pairwiseCalculationsToSkip
-    [](std::size_t id, const tarsier::Blob& blob) {
+    [](std::size_t id, tarsier::Blob blob) {
         // do something with blob (created on the visible layer or promoted to the visible layer)
     },
-    [](std::size_t id, const tarsier::Blob& blob) {
+    [](std::size_t id, tarsier::Blob blob) {
         // do something with blob (updated, already on the visible layer)
     },
-    [](std::size_t id, const tarsier::Blob& blob) {
+    [](std::size_t id, tarsier::Blob blob) {
         // do something with blob (demoted to the hidden layer)
     },
-    [](std::size_t id, const tarsier::Blob& blob) {
+    [](std::size_t id, tarsier::Blob blob) {
         // do something with blob (created on the hidden layer or promoted to the hidden layer)
     },
-    [](std::size_t id, const tarsier::Blob& blob) {
+    [](std::size_t id, tarsier::Blob blob) {
         // do something with blob (updated, already on the hidden layer)
     },
-    [](std::size_t id, const tarsier::Blob& blob) {
+    [](std::size_t id, tarsier::Blob blob) {
         // do something with blob (demoted to the visible layer)
     },
-    [](std::size_t id, const tarsier::Blob& blob) {
+    [](std::size_t id, tarsier::Blob blob) {
         // do something with blob (deleted)
     }
 );
