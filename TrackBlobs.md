@@ -46,7 +46,6 @@ namespace tarsier {
         public:
             TrackBlobs(
                 std::vector<Blob> initialBlobs,
-                int64_t initialTimestamp,
                 double activityDecay,
                 double minimumProbability,
                 double promotionActivity,
@@ -82,7 +81,6 @@ namespace tarsier {
 - `HandleDemotedHiddenBlob` handles a blob moved from the hidden layer to the visible layer. The expression `handleDemotedHiddenBlob(id, blob)`, where `id` is a unique number identifying the blob and blob a `tarsier::Blob`, must be valid.
 - `HandleDeletedBlob` handles a blob removed from any layer. The expression `handleDeletedBlob(id, blob)`, where `id` is a unique number identifying the blob and blob a `tarsier::Blob`, must be valid.
 - `initialBlobs` contains the initial trackers, that will be used as generators for active trackers.
-- `initialTimestamp` is the initial timestamp used to compute activity decays.
 - `activityDecay` is the  activity decay time constant.
 - `minimumProbability` is the smallest score an event must have to update a tracker. 
 - `promotionActivity` is the activity over which a tracker is on the visible layer.
@@ -119,7 +117,6 @@ auto trackBlobs = tarsier::make_trackBlobs<Event>(
         tarsier::Blob{38 * 5, 40 * 5, 250, 0, 250},
         tarsier::Blob{38 * 7, 40 * 5, 250, 0, 250},
     },
-        0, // initialTimestamp
       1e5, // activityDecay
         0, // minimumProbability
         1, // promotionActivity
