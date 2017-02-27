@@ -6,10 +6,10 @@ The class is defined as:
 
 ```cpp
 namespace tarsier {
-    template <typename Event, typename HandleEvent>
+    template <typename Event, std::size_t width, std::size_t height, uint64_t decay, typename HandleEvent>
     class MaskIsolated {
         public:
-            MaskIsolated(std::size_t width, std::size_t height, uint64_t decay, HandleEvent handleEvent);
+            MaskIsolated(HandleEvent handleEvent);
 
             /// operator() handles an event.
             virtual void operator()(Event event);
@@ -18,10 +18,10 @@ namespace tarsier {
 ```
 
 - `Event` is the input type. It must have at least the properties `x`, `y` and `timestamp`.
-- `HandleEvent` is the event handler. The expression `handleEvent(event)`, where `event` is an `Event`, must be valid.
 - `width` is the pixel array width. As an example, if `x` is in the range `[0, 303]`, `width`must be `304`.
 - `height` is the pixel array height. As an example, if `y` is in the range `[0, 239]`, `width`must be `240`.
 - `decay` is the maximum timestamp difference between two neighboring events for the second to be propagated.
+- `HandleEvent` is the event handler. The expression `handleEvent(event)`, where `event` is an `Event`, must be valid.
 
 `Event` must be specified when using `make_maskIsolated`:
 
@@ -32,7 +32,7 @@ struct Event {
     uint64_t timestamp;
 };
 
-auto maskIsolated = tarsier::make_maskIsolated<Event>(304, 240, 10000, [](Event event) {
+auto maskIsolated = tarsier::make_maskIsolated<Event, 304, 240, 10000>([](Event event) {
     // do something with event
 });
 ```
