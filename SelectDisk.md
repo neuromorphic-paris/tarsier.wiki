@@ -9,7 +9,7 @@ namespace tarsier {
     template <typename Event, typename HandleEvent>
     class SelectDisk {
         public:
-            SelectDisk(double centerX, double centerY, double radius, HandleEvent handleEvent);
+            SelectDisk(const double& centerX, const double& centerY, const double& radius, HandleEvent handleEvent);
 
             /// operator() handles an event.
             virtual void operator()(Event event);
