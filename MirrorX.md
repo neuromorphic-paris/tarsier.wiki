@@ -4,10 +4,10 @@ In header [&lt;tarsier/mirrorX.hpp&gt;](../blob/master/source/mirrorX.hpp).
 
 ```cpp
 namespace tarsier {
-    template <typename Event, typename HandleEvent>
+    template <typename Event, std::size_t width, typename HandleEvent>
     class MirrorX {
         public:
-            MirrorX(std::size_t width, HandleEvent handleEvent);
+            MirrorX(HandleEvent handleEvent);
 
             /// operator() handles an event.
             virtual void operator()(Event event);
@@ -16,8 +16,8 @@ namespace tarsier {
 ```
 
 - `Event` is the input type. It must have at least the property `x`.
-- `HandlEvent` is the event handler. The expression `handleEvent(event)`, where `event` is an `Event`, must be valid.
 - `width` is the highest `x` possible plus one. As an example, if `x` is in the range `[0, 303]`, then `width` must be `304`.
+- `HandlEvent` is the event handler. The expression `handleEvent(event)`, where `event` is an `Event`, must be valid.
 
 `Event` must be specified when using `make_mirrorX`:
 
@@ -26,7 +26,7 @@ struct Event {
     std::size_t x;
 };
 
-auto mirrorX = tarsier::make_mirrorX<Event>(304, [](Event event) {
+auto mirrorX = tarsier::make_mirrorX<Event, 304>([](Event event) {
     // do something with event
 });
 ```
