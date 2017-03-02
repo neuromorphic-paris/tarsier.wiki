@@ -13,11 +13,11 @@
 
 ## Git workflow
 
-If you are willing to add an event handler to Tarsier so that other people can use your work, here is the recommanded workflow:
+If you are willing to add an event handler to Tarsier so that other people can use your work, here is the recommended workflow:
   1. Create a branch from master named after the feature you plan on adding.
   2. Write your handler (see [Create a Tarsier handler](#create-a-tarsier-handler)) and associate it with a test (see [Associate a handler with a test](#associate-a-handler-with-a-test)).
   3. Create a pull request.
-  4. Wait for someone else to review your code and merge it (having distinct individuals to look at a piece of code drastically reduces the amount of errors).
+  4. Wait for someone else to review your code before merging it (having different individuals look at a piece of code drastically reduces the amount of errors).
 
 Tarsier provides uncompiled headers. Therefore, even if a new handler has compatibility problems with a given platform, it won't prevent the other headers from working on that platform.
 
@@ -25,7 +25,7 @@ Tarsier provides uncompiled headers. Therefore, even if a new handler has compat
 
 ### Problem
 
-Let's consider the following programing problem: how to create an ordered, resizable container in c++ (basicaly, the `std::vector` class)?
+Let's consider the following programming problem: how to create an ordered, resizable container in c++ (basically, the `std::vector` class)?
 A very basic version of this container would look like:
 
 ```cpp
@@ -46,7 +46,7 @@ It would be best not to have to write this class for every existing type of obje
 void push(AnyObject object);
 ```
 
-There are two solutions to this problem. The first one consists in creating a very generic type (let's call it `GenericObject`) that has no property. `Container` will be written to work with pointers to these objects. To use `Container` with an other type of object, the other type simply needs to inherit `GenericObject`. As an example:
+There are two solutions to this problem. The first one consists of creating a very generic type (let's call it `GenericObject`) that has no property. `Container` will be written to work with pointers to these objects. To use `Container` with an other type of object, the other type simply needs to inherit `GenericObject`. As an example:
 
 ```cpp
 class GenericObject {}
@@ -101,7 +101,7 @@ class ExposureMeasurementContainer {
 
 With such a source code (cumbersome to write by hand, especially if `Container` is used with dozens of types), the compiler is able to optimize each container type, since it knows what kind of object it holds.
 
-This approach consists in writting a program (the python script) that generates an other program (the c++ source code). Hence its name: meta-programing.
+This approach consists of writing a program (the python script) that generates another program (the c++ source code). Hence its name: meta-programming.
 
 ### c++ templates
 
@@ -155,7 +155,7 @@ auto otherMirroredEvent = mirrorX(CameraEvent{201});
 ```
 
 Some importants considerations for template meta-programing:
-  - A template class is not an actual class, barely a model that has yet to be filled. If your template contains errors, it will compile nonetheless as long as it is not invoked. Tests are the way to go.
+  - A template class is not an actual class, it is just a model that has yet to be filled. If your template contains errors, it will compile nonetheless as long as it is not invoked. Tests are the way to go.
   - Two classes derived from a common template have nothing in common (`std::vector<int>` and `std::vector<char>` are as different as `std::vector<int>` and `std::string`).
   - The body of template classes and functions must be written in the header.
 
@@ -275,7 +275,7 @@ Notice that there is no `.cpp` file associated with this header: all the class' 
 
 ### Write the make_ function
 
-A class template requires all its parameters to be explicitly provided. This is a problem when using lambda functions: since their type is complex, it is hard to use them with Tarsier classes. Therefore, a function template is associated with each class, since function templates can deduced their template parameters from their function arguments. 
+A class template requires all its parameters to be explicitly provided. This is a problem when using lambda functions: since their type is complex, it is hard to use them with Tarsier classes. Therefore, a function template is associated with each class, since function templates can deduce their template parameters from their function arguments. 
 
 As an example, for a class defined as:
 
@@ -311,7 +311,7 @@ auto example = make_example([](Event event) {
 // example's type is Example<LambdaFunctionHorribleType/>
 ```
 
-For consistency, the function's name is always the same as the class's name prefixed with `make_`. It is defined in the same file as the associated class. [stitch.hpp](../blob/master/source/stitch.hpp) holds an example of a more complex `make_` function.
+For consistency, the function's name is always the same as the class's name prefixed with `make_`. It is defined in the same file as the associated class. [stitch.hpp](../blob/master/source/stitch.hpp) contains an example of a more complex `make_` function.
 
 ## Associate a handler with a test
 
@@ -321,6 +321,6 @@ The Tarsier library tests are held in the *test* folder. The test's file is name
 
 The Tarsier library uses the [Catch](https://github.com/philsquared/Catch) framework for testing.
 
-To write a test, you must include the associated handler header, as well as the special `catch.hpp` header. You will generally need to declare actual classes or structures to represent the events. Then, you must create a `TEST_CASE` function in which you create the handler and use it. You can check wether a value generated by the handler is correct with the `REQUIRE` function. See [stitchTest.cpp](../blob/master/test/stitchTest.cpp) for an example.
+To write a test, you must include the associated handler header, as well as the special `catch.hpp` header. You will generally need to declare actual classes or structures to represent the events. Then, you must create a `TEST_CASE` function in which you create the handler and use it. You can check whether a value generated by the handler is correct with the `REQUIRE` function. See [stitchTest.cpp](../blob/master/test/stitchTest.cpp) for an example.
 
 To run your test, follow the [welcome page instructions](https://github.com/neuromorphic-paris/tarsier#test).
