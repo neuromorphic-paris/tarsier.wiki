@@ -1,4 +1,4 @@
-The following pages contain user guides, recommended as a starting point to understand the library:
+The following pages contain user guides that are recommended as a starting point to understand the library:
 
 - [[Contribute]]
 
