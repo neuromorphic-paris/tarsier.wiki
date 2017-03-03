@@ -19,7 +19,7 @@ namespace tarsier {
 - `Event` is the output type.
 - `width` is the pixel array width. As an example, if `x` is in the range `[0, 303]`, `width`must be `304`.
 - `height` is the pixel array height. As an example, if `y` is in the range `[0, 239]`, `width`must be `240`.
-- `EventFromThresholdCrossing` creates an event from a threshold crossing and the time difference between two threshold crossings. The expression `eventFromThresholdCrossing(const ThresholdCrossing& secondThresholdCrossing, uint64_t timeDelta)`must be valid and return an `Event`.
+- `EventFromThresholdCrossing` creates an event from a threshold crossing and the time difference between two threshold crossings. The expression `eventFromThresholdCrossing(ThresholdCrossing secondThresholdCrossing, uint64_t timeDelta)`must be valid and return an `Event`.
 - `HandleEvent` is the event handler. The expression `handleEvent(event)`, where `event` is an `Event`, must be valid.
 
 `ThresholdCrossing` and `Event` must be specified when using `make_stitch`:
@@ -28,7 +28,7 @@ namespace tarsier {
 struct ThresholdCrossing {
     std::size_t x;
     std::size_t y;
-    int64_t timestamp;
+    uint64_t timestamp;
     bool isSecond;
 }
 
@@ -39,7 +39,7 @@ struct Event {
 }
 
 auto stitch = make_stitch<ThresholdCrossing, Event, 304, 240>(
-    [](const ThresholdCrossing& secondThresholdCrossing, uint64_t timeDelta) {
+    [](ThresholdCrossing secondThresholdCrossing, uint64_t timeDelta) {
         return Event{secondThresholdCrossing.x, secondThresholdCrossing.y, timeDelta};
     },
     [](Event event) {
