@@ -57,7 +57,7 @@ auto computeFlow = make_computeFlow<Event, FlowEvent, 304, 240, 2, 15, 1000000>(
         return FlowEvent{event.x, event.y, timeDelta, vx, vy};
     },
     [](FlowEvent flowEvent) {
-       // do something with flowEvent
+        // do something with flowEvent
     }
 );
 ```
