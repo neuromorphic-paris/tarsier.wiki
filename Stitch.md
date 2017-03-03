@@ -43,7 +43,7 @@ auto stitch = make_stitch<ThresholdCrossing, Event, 304, 240>(
         return Event{secondThresholdCrossing.x, secondThresholdCrossing.y, timeDelta};
     },
     [](Event event) {
-       // do something with event
+        // do something with event
     }
 );
 ```
