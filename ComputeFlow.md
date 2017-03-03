@@ -52,7 +52,7 @@ struct Event {
     double vy;
 };
 
-auto stitch = make_computeFlow<Event, FlowEvent, 304, 240, 2, 15, 1000000>(
+auto computeFlow = make_computeFlow<Event, FlowEvent, 304, 240, 2, 15, 1000000>(
     [](Event event, double vx, double vy) {
         return FlowEvent{event.x, event.y, timeDelta, vx, vy};
     },
