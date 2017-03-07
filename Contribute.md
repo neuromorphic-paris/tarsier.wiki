@@ -49,7 +49,7 @@ void push(AnyObject object);
 There are two solutions to this problem. The first one consists of creating a very generic type (let's call it `GenericObject`) that has no property. `Container` will be written to work with pointers to these objects. To use `Container` with an other type of object, the other type simply needs to inherit `GenericObject`. As an example:
 
 ```cpp
-class GenericObject {}
+class GenericObject {};
 
 class Container {
     public:
@@ -105,7 +105,7 @@ This approach consists of writing a program (the python script) that generates a
 
 ### c++ templates
 
-A python script is actually not required in c++: the language contains an other language (because c++ was far to simple so far), meant to build function and class templates.
+A python script is actually not required in c++: the language contains an other language (because c++ was far too simple so far), meant to build function and class templates.
 
 With templates, the previous example is written as:
 
