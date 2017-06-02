@@ -19,7 +19,7 @@ namespace tarsier {
         public:
             ComputeFlow(FlowEventFromEvent flowEventFromEvent, HandleFlowEvent handleFlowEvent);
 
-            /// operator() handles a threshold crossing.
+            /// operator() handles an event.
             virtual void operator()(Event event);
     };
 }
@@ -30,7 +30,7 @@ namespace tarsier {
 - `width` is the pixel array width. As an example, if `x` is in the range `[0, 303]`, `width`must be `304`.
 - `height` is the pixel array height. As an example, if `y` is in the range `[0, 239]`, `width`must be `240`.
 - `window` is the half-length of the edges of the square window used to fit a plane in the algorithm. If `window` is `2`, then the actual window will be a 5-by-5 pixels square.
-- `numberOfMostRecentEvents` is the number of events within the window used to a actually fit the plane. If more events are present in the window, only the most recent are used. If less events are present, the flow is not calculated. Only events that happened less than `lifespan` seconds ago are taken into account.
+- `numberOfMostRecentEvents` is the number of events within the window used to actually fit the plane. If more events are present in the window, only the most recent are used. If less events are present, the flow is not calculated. Only events that happened less than `lifespan` seconds ago are taken into account.
 - `lifespan` is the oldest an event can be to be used in a flow calculation. `lifespan` is expressed in microseconds.
 - `FlowEventFromEvent` creates a flow event from an event and the speeds alongside the x and y axis in pixels per microsecond. The expression `flowEventFromEvent(Event event, double vx, double vy)` must be valid and return a `FlowEvent`.
 - `HandleFlowEvent` is the event handler. The expression `handleFlowEvent(flowEvent)`, where `flowEvent` is a `FlowEvent`, must be valid.
@@ -44,7 +44,7 @@ struct Event {
     uint64_t timestamp;
 };
 
-struct Event {
+struct FlowEvent {
     std::size_t x;
     std::size_t y;
     uint64_t timeDelta;
