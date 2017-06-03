@@ -27,7 +27,7 @@ struct Event {
     std::size_t y;
 };
 
-auto mirrorY = tarsier::make_shiftY<Event, 240, -10>([](Event event) {
+auto shiftY = tarsier::make_shiftY<Event, 240, -10>([](Event event) {
     // do something with event
 });
 ```
