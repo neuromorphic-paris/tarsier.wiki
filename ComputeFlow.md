@@ -47,14 +47,14 @@ struct Event {
 struct FlowEvent {
     std::size_t x;
     std::size_t y;
-    uint64_t timeDelta;
+    uint64_t timestamp;
     double vx;
     double vy;
 };
 
 auto computeFlow = make_computeFlow<Event, FlowEvent, 304, 240, 2, 15, 1000000>(
     [](Event event, double vx, double vy) {
-        return FlowEvent{event.x, event.y, timeDelta, vx, vy};
+        return FlowEvent{event.x, event.y, event.timestamp, vx, vy};
     },
     [](FlowEvent flowEvent) {
         // do something with flowEvent
