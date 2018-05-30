@@ -1,4 +1,4 @@
-In header [&lt;tarsier/selectDisk.hpp&gt;](../blob/master/source/selectDisk.hpp).
+In header [&lt;tarsier/selectDisk.hpp&gt;](../blob/master/source/selectDisk.hpp)
 
 `tarsier::SelectDisk` propagates only the events within the specified disk.
 
