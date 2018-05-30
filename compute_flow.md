@@ -1,4 +1,4 @@
-In header [&lt;tarsier/computeFlow.hpp&gt;](../blob/master/source/computeFlow.hpp)
+In header ["../third_party/tarsier/source/compute_flow.hpp"](../blob/master/source/compute_flow.hpp)
 
 `tarsier::ComputeFlow` evaluates the optical flow.
 
