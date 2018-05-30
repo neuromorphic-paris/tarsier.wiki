@@ -1,4 +1,4 @@
-In header [&lt;tarsier/shiftY.hpp&gt;](../blob/master/source/shiftY.hpp).
+In header ["../third_party/tarsier/source/shift_y.hpp"](../blob/master/source/shift_y.hpp)
 
 `tarsier::ShiftY` translates the event's `y` property in a vertical axis.
 
