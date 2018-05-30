@@ -1,5 +1,3 @@
-## Table of contents
-
 1. [Git workflow](#git-workflow)
 2. [Introduction to meta-programing](#introduction-to-meta-programing)
   1. [Problem](#problem)
