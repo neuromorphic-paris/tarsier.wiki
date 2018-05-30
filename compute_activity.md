@@ -1,6 +1,6 @@
 In header [&lt;tarsier/computeActivity.hpp&gt;](../blob/master/source/computeActivity.hpp).
 
-`tarsier::ComputeActivity` calculates the overal activity.
+`tarsier::compute_activity` calculates the overal activity
 
 ```cpp
 namespace tarsier {
