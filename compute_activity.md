@@ -1,4 +1,4 @@
-In header [&lt;tarsier/computeActivity.hpp&gt;](../blob/master/source/computeActivity.hpp).
+In header ["../third_party/tarsier/source/compute_activity.hpp"](../blob/master/source/compute_activity.hpp)
 
 `tarsier::compute_activity` calculates the overal activity
 
