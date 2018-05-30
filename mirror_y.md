@@ -1,4 +1,4 @@
-In header [&lt;tarsier/mirrorY.hpp&gt;](../blob/master/source/mirrorY.hpp)
+In header ["../third_party/tarsier/source/mirror_y.hpp"](../blob/master/source/mirror_y.hpp)
 
 `tarsier::MirrorY` reflects the event's `y` property in a horizontal axis.
 
