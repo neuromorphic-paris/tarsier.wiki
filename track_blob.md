@@ -1,4 +1,4 @@
-In header [&lt;tarsier/track_blobs.hpp&gt;](../blob/master/source/track_blobs.hpp)
+In header ["../third_party/tarsier/source/track_blob.hpp"](../blob/master/source/track_blob.hpp)
 
 Implemented from [Asynchronous Event-Based Multikernel Algorithm for High-Speed Visual Features Tracking, Lagorce et Al.](http://ieeexplore.ieee.org/xpl/articleDetails.jsp?arnumber=6899691).
 
