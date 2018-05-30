@@ -1,4 +1,4 @@
-In header [&lt;tarsier/averagePosition.hpp&gt;](../blob/master/source/averagePosition.hpp)
+In header ["../third_party/tarsier/source/average_position.hpp"](../blob/master/source/average_position.hpp)
 
 `tarsier::AveragePosition` calculates the average position of the given events. An exponential event-wise decay is used as weight. It generates `tarsier::Position` objects, defined as:
 
