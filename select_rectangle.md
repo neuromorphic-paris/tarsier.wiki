@@ -1,4 +1,4 @@
-In header [&lt;tarsier/selectRectangle.hpp&gt;](../blob/master/source/selectRectangle.hpp).
+In header [&lt;tarsier/selectRectangle.hpp&gt;](../blob/master/source/selectRectangle.hpp)
 
 `tarsier::SelectRectangle` propagates only the events within the specified rectangular window.
 
