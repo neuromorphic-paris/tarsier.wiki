@@ -1,4 +1,4 @@
-In header [&lt;tarsier/replicate.hpp&gt;](../blob/master/source/replicate.hpp)
+In header ["../third_party/tarsier/source/replicate.hpp"](../blob/master/source/replicate.hpp)
 
 `tarsier::Replicate` triggers several handlers for each event.
 
