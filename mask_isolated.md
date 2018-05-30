@@ -1,4 +1,4 @@
-In header [&lt;tarsier/maskIsolated.hpp&gt;](../blob/master/source/maskIsolated.hpp).
+In header [&lt;tarsier/maskIsolated.hpp&gt;](../blob/master/source/maskIsolated.hpp)
 
 `tarsier::MaskIsolated` propagates only events that are not isolated spatially or in time.
 
