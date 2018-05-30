@@ -1,4 +1,4 @@
-In header [&lt;tarsier/shiftX.hpp&gt;](../blob/master/source/shiftX.hpp).
+In header ["../third_party/tarsier/source/shift_x.hpp"](../blob/master/source/shift_x.hpp)
 
 `tarsier::ShiftX` translates the event's `x` property in a horizontal axis.
 
