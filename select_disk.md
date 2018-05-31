@@ -1,6 +1,6 @@
 In header ["../third_party/tarsier/source/select_disk.hpp"](../blob/master/source/select_disk.hpp)
 
-`tarsier::SelectDisk` propagates only the events within the specified disk.
+`tarsier::select_disk` propagates only the events within the given disk.
 
 The class is defined as:
 
