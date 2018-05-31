@@ -19,34 +19,35 @@ template <typename Event, typename Activity, typename EventToActivity, typename 
 }
 ```
 
-- `Event` is the input type. At least it must have the property`timestamp`.
-- `ActivityEvent` is the output type.
-- `lifespan` is the oldest an event can be to be used in a activity calculation. `lifespan` is expressed in microseconds.
-- `ActivityEventFromEvent` creates an activity event from an event. It superseeds the input event type with 'activity', which corresponds to the overall activity. The expression `activityEventFromEvent(Event event, double activity)` must be valid and return an `ActivityEvent`.
-- `HandleActivityEvent` is the event handler. The expression `handleActivityEvent(activityEvent)`, where `activityEvent` is a `ActivityEvent`, must be valid.
+- `Event` is the input type. It must have at least the properties `x` and `y`.
+- `Activity` is the output type.
+- The expression `event_to_activity(event, x, y)`, where `event` is an `Event` object and `x` and `y` are floats, must be valid and return an `Activity` object.
+- The expression `handle_activity(activity)`, where `activity` is a `Activity` object, must be valid.
+- `width` and `height` are the maximum `x` and `y` coordinates plus one (if `x` is in the integer range `[0, 319]`, width must be `320`).
+- `decay` is the activity's exponential decay.
 
-`Event` and `Activity` must be specified when using `make_computeActivity`:
+`Event` and `Activity` must be specified when using `make_compute_activity`:
 
 ```cpp
-struct Event {
-    std::size_t x;
-    std::size_t y;
-    uint64_t timestamp;
+struct event {
+    uint16_t x;
+    uint16_t y;
 };
 
-struct ActivityEvent {
-    std::size_t x;
-    std::size_t y;
-    uint64_t timestamp;
-    double activity;
+struct activity {
+    uint16_t x;
+    uint16_t y;
+    float value;
 };
 
-auto computeActivity = make_computeActivity<Event, ActivityEvent, 30000>(
-    [](Event event, double activity) {
-        return ActivityEvent{event.x, event.y, event.timestamp, activity};
+auto compute_activity = tarsier::make_compute_activity<event, activity>(
+    320,
+    240,
+    1e6
+    [](event event, float value) -> activity {
+        return {event.x, event.y, value};
     },
-    [](ActivityEvent activityEvent) {
-        // do something with activityEvent
-    }
-);
+    [](activity activity) {
+        // do something with activity
+    });
 ```
