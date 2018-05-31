@@ -7,7 +7,7 @@ namespace tarsier {
     template <typename Event, typename HandleEvent>
     class mirror_y {
         public:
-        mirror_x(uint16_t height, HandleEvent handle_event)
+        mirror_y(uint16_t height, HandleEvent handle_event)
 
             /// operator() handles an event.
             virtual void operator()(Event event);
@@ -26,7 +26,7 @@ struct event {
     uint16_t y;
 };
 
-auto make_mirror_y = tarsier::make_mirror_y<event>(
+auto mirror_y = tarsier::make_mirror_y<event>(
     239,
     [](event event) {
         // do something with event
