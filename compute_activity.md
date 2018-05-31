@@ -19,7 +19,7 @@ template <typename Event, typename Activity, typename EventToActivity, typename 
 }
 ```
 
-- `Event` is the input type. It must have at least the properties `x`, `y` and `t`.
+- `Event` is the input type. It must have at least the properties `t`, `x` and `y`.
 - `Activity` is the output type.
 - The expression `event_to_activity(event, x, y)`, where `event` is an `Event` object and `x` and `y` are floats, must be valid and return an `Activity` object.
 - The expression `handle_activity(activity)`, where `activity` is a `Activity` object, must be valid.
