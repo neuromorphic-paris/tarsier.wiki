@@ -15,7 +15,7 @@ namespace tarsier {
 }
 ```
 
-- `Event` is the input type. It must have at least the property `x`.
+- `Event` is the input type. It must have at least the property `y`.
 - The expression `handle_event(event)`, where `event` is an `Event` object, must be valid.
 - `height` is the maximum `y` coordinate plus one (if `y` is in the integer range `[0, 239]`, `height` must be `320`).
 
