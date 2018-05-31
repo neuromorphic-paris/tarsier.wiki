@@ -1,33 +1,36 @@
 In header ["../third_party/tarsier/source/shift_x.hpp"](../blob/master/source/shift_x.hpp)
 
-`tarsier::ShiftX` translates the event's `x` property in a horizontal axis.
+`tarsier::shift_x` translates the x coordinate.
 
 ```cpp
 namespace tarsier {
-    template <typename Event, std::size_t width, int64_t shift, typename HandleEvent>
-    class ShiftX {
+    template <typename Event, typename HandleEvent>
+    class shift_x {
         public:
-            ShiftX(HandleEvent handleEvent);
+        shift_x(uint16_t width, int32_t shift, HandleEvent handle_event);
 
-            /// operator() handles an event.
-            virtual void operator()(Event event);
+        /// operator() handles an event.
+        virtual void operator()(Event event);
     };
 }
 ```
 
 - `Event` is the input type. It must have at least the property `x`.
-- `width` is the highest `x` possible plus one. As an example, if `x` is in the range `[0, 303]`, then `width` must be `304`.
-- `shift` is the amount added to each event's `x` property (it can be negative). If the resulting value is outside the range `[0, width - 1]`, the event is not propagated.
-- `HandleEvent` is the event handler. The expression `handleEvent(event)`, where `event` is an `Event`, must be valid.
+- The expression `handle_event(event)`, where `event` is an `Event` object, must be valid.
+- `width` is the maximum x coordinate plus one (if `x` is in the integer range `[0, 319]`, width must be `320`).
+- `shift` is the x coordinate translation. It can be positive (shift to the right) or negative (shift to the left).
 
-`Event` must be specified when using `make_shiftX`:
+`Event` must be specified when using `make_shift_x`:
 
 ```cpp
-struct Event {
-    std::size_t x;
+struct event {
+    uint16_t x;
 };
 
-auto shiftX = tarsier::make_shiftX<Event, 304, -10>([](Event event) {
-    // do something with event
-});
+auto mirror_x = tarsier::make_shift_x<event>(
+    320,
+    -10,
+    [](event event) {
+        // do something with event
+    });
 ```
