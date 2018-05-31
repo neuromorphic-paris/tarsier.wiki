@@ -21,9 +21,8 @@ namespace tarsier {
 
 - `ThresholdCrossing` is the input type. It must have at least the properties `t`, `x`, `y` and `is_second`.
 - `Event` is the output type.
-
-- `EventFromThresholdCrossing` creates an event from a threshold crossing and the time difference between two threshold crossings. The expression `eventFromThresholdCrossing(ThresholdCrossing secondThresholdCrossing, uint64_t timeDelta)`must be valid and return an `Event`.
-- `HandleEvent` is the event handler. The expression `handleEvent(event)`, where `event` is an `Event`, must be valid.
+- The expression `threshold_crossing_to_event(threshold_crossing, t_delta)`, where `threshold_crossing` is a `ThresholdCrossing` object and `t_delta` a `uint64_t`, must be valid and return an `Event` object.
+- The expression `handleEvent(event)`, where `event` is an `Event`, must be valid.
 
 `ThresholdCrossing` and `Event` must be specified when using `make_stitch`:
 
