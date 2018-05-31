@@ -2,8 +2,6 @@ In header ["../third_party/tarsier/source/select_disk.hpp"](../blob/master/sourc
 
 `tarsier::select_disk` propagates only the events within the given disk.
 
-The class is defined as:
-
 ```cpp
 namespace tarsier {
     template <typename Event, typename HandleEvent>
