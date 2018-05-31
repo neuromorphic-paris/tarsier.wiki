@@ -17,7 +17,7 @@ namespace tarsier {
 
 - `Event` is the input type. It must have at least the property `x`.
 - The expression `handle_event(event)`, where `event` is an `Event` object, must be valid.
-- `width` is the maximum x coordinate plus one (if `x` is in the integer range `[0, 319]`, width must be `320`).
+- `width` is the maximum x coordinate plus one (if `x` is in the integer range `[0, 319]`, `width` must be `320`).
 - `shift` is the x coordinate translation. It can be positive (shift to the right) or negative (shift to the left).
 
 `Event` must be specified when using `make_shift_x`:
@@ -27,7 +27,7 @@ struct event {
     uint16_t x;
 };
 
-auto mirror_x = tarsier::make_shift_x<event>(
+auto shift_x = tarsier::make_shift_x<event>(
     320,
     -10,
     [](event event) {
