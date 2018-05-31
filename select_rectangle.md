@@ -21,7 +21,6 @@ namespace tarsier {
 - `bottom` is the rectangle's bottom side coordinate along the vertical axis.
 - `width` is the rectangle width.
 - `height` is the rectangle height.
-- `HandleEvent` is the event handler. The expression `handleEvent(event)`, where `event` is an `Event`, must be valid.
 
 `Event` must be specified when using `make_select_rectangle`:
 
