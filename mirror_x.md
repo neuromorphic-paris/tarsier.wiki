@@ -17,7 +17,7 @@ namespace tarsier {
 
 - `Event` is the input type. It must have at least the property `x`.
 - The expression `handle_event(event)`, where `event` is an `Event` object, must be valid.
-- `width` is the maximum `x` coordinate plus one (if `x` is in the integer range `[0, 319]`, width must be `320`).
+- `width` is the maximum x coordinate plus one (if `x` is in the integer range `[0, 319]`, width must be `320`).
 
 `Event` must be specified when using `make_mirror_x`:
 
