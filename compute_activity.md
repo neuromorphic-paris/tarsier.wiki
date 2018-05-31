@@ -23,7 +23,7 @@ template <typename Event, typename Activity, typename EventToActivity, typename 
 - `Activity` is the output type.
 - The expression `event_to_activity(event, x, y)`, where `event` is an `Event` object and `x` and `y` are floats, must be valid and return an `Activity` object.
 - The expression `handle_activity(activity)`, where `activity` is a `Activity` object, must be valid.
-- `width` and `height` are the maximum `x` and `y` coordinates plus one (if `x` is in the integer range `[0, 319]`, `width` must be `320`).
+- `width` and `height` are the maximum x and y coordinates plus one (if `x` is in the integer range `[0, 319]`, `width` must be `320`).
 - `decay` is the activity's exponential decay.
 
 `Event` and `Activity` must be specified when using `make_compute_activity`:
