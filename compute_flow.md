@@ -23,34 +23,38 @@ namespace tarsier {
 ```
 
 - `Event` is the input type. It must have at least the properties `x`, `y` and `t`.
-- `Activity` is the output type.
-- The expression `event_to_activity(event, x, y)`, where `event` is an `Event` object and `x` and `y` are floats, must be valid and return an `Activity` object.
-- The expression `handle_activity(activity)`, where `activity` is a `Activity` object, must be valid.
+- `Flow` is the output type.
+- The expression `event_to_flow(event, vx, vy)`, where `event` is an `Event` object and `vx` and `vy` are floats, must be valid and return a `Flow` object.
+- The expression `handle_flow(flow)`, where `flow` is a `Flow` object, must be valid.
 - `width` and `height` are the maximum `x` and `y` coordinates plus one (if `x` is in the integer range `[0, 319]`, width must be `320`).
-- `decay` is the activity's exponential decay.
+- `spatial_window` is the radius used to select event that participate in a flow computation. (if `spatial_window` is `2`, a `5 x 5` pixel area is used).
+- `temporal_window` is the oldest an event can be to participate in a flow computation.
 
-`Event` and `Activity` must be specified when using `make_compute_activity`:
+`Event` and `Flow` must be specified when using `make_compute_flow`:
 
 ```cpp
 struct event {
+    uint64_t t;
     uint16_t x;
     uint16_t y;
 };
 
-struct activity {
+struct flow {
     uint16_t x;
     uint16_t y;
-    float value;
+    float vx;
+    float vy;
 };
 
-auto compute_activity = tarsier::make_compute_activity<event, activity>(
+auto compute_flow = tarsier::make_compute_flow<event, flow>(
     320,
     240,
-    1e6
-    [](event event, float value) -> activity {
-        return {event.x, event.y, value};
+    2,
+    1e6,
+    [](event event, float vx, float vy) -> flow {
+        return {event.x, event.y, vx, vy};
     },
-    [](activity activity) {
-        // do something with activity
+    [](flow flow) {
+        // do something with flow
     });
 ```
