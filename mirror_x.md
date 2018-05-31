@@ -1,6 +1,6 @@
 In header ["../third_party/tarsier/source/mirror_x.hpp"](../blob/master/source/mirror_x.hpp)
 
-`tarsier::mirror_x` mirror_x inverts the x coordinate.
+`tarsier::mirror_x` inverts the x coordinate.
 
 ```cpp
 namespace tarsier {
