@@ -22,8 +22,8 @@ namespace tarsier {
 
 - `Event` is the input type. It must have at least the properties `x` and `y`.
 - `Position` is the output type.
-- The expression `event_to_position(event, x, y)`, where `event` is an `Event` object and `x` and `y` are floats, must be valid and return a `Position` object.
-- The expression `handle_position(position)`, where `position` is a `Position` object, must be valid.
+- the expression `event_to_position(event, x, y)`, where `event` is an `Event` object and `x` and `y` are floats, must be valid and return a `Position` object.
+- the expression `handle_position(position)`, where `position` is a `Position` object, must be valid.
 - `x` and `y` are the initial averaged coordinates.
 - `inertia` must be in the range `[0, 1]`. The mean position's coordinates are updated with the rule `new_coordinate = inertia * old_coordinate + (1 - inertia) * event_coordinate`.
 
