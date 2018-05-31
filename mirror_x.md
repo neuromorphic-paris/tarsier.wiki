@@ -9,8 +9,8 @@ namespace tarsier {
         public:
         mirror_x(uint16_t width, HandleEvent handle_event)
 
-            /// operator() handles an event.
-            virtual void operator()(Event event);
+        /// operator() handles an event.
+        virtual void operator()(Event event);
     };
 }
 ```
