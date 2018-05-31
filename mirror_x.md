@@ -26,7 +26,7 @@ struct event {
     uint16_t x;
 };
 
-auto make_mirror_x = tarsier::make_mirror_x<event>(
+auto mirror_x = tarsier::make_mirror_x<event>(
     320,
     [](event event) {
         // do something with event
