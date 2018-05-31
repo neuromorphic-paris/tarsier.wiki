@@ -21,30 +21,33 @@ namespace tarsier {
 
 - `ThresholdCrossing` is the input type. It must have at least the properties `t`, `x`, `y` and `is_second`.
 - `Event` is the output type.
-- The expression `threshold_crossing_to_event(threshold_crossing, t_delta)`, where `threshold_crossing` is a `ThresholdCrossing` object and `t_delta` a `uint64_t`, must be valid and return an `Event` object.
-- The expression `handleEvent(event)`, where `event` is an `Event`, must be valid.
+- The expression `threshold_crossing_to_event(threshold_crossing, t_delta)`, where `threshold_crossing` is a `ThresholdCrossing` object and `t_delta` is a `uint64_t`, must be valid and return an `Event` object.
+- The expression `handle_event(event)`, where `event` is an `Event` object, must be valid.
+- `width` and `height` are the maximum x and y coordinates plus one (if `x` is in the integer range `[0, 319]`, `width` must be `320`).
 
 `ThresholdCrossing` and `Event` must be specified when using `make_stitch`:
 
 ```cpp
-struct ThresholdCrossing {
-    std::size_t x;
-    std::size_t y;
-    uint64_t timestamp;
-    bool isSecond;
-}
+struct threshold_crossing {
+    uint64_t t;
+    uint16_t x;
+    uint16_t y;
+    bool is_second;
+};
 
-struct Event {
-    std::size_t x;
-    std::size_t y;
-    uint64_t timeDelta;
-}
+struct event {
+    uint16_t x;
+    uint16_t y;
+    uint64_t t_delta;
+};
 
-auto stitch = make_stitch<ThresholdCrossing, Event, 304, 240>(
-    [](ThresholdCrossing secondThresholdCrossing, uint64_t timeDelta) {
-        return Event{secondThresholdCrossing.x, secondThresholdCrossing.y, timeDelta};
+auto stitch = make_stitch<threshold_crossing, event>(
+    320,
+    240,
+    [](threshold_crossing threshold_crossing, uint64_t t_delta) -> event {
+        return {threshold_crossing.x, threshold_crossing.y, t_delta};
     },
-    [](Event event) {
+    [](event event) {
         // do something with event
     }
 );
