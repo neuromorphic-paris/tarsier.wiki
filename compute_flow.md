@@ -1,23 +1,20 @@
 In header ["../third_party/tarsier/source/compute_flow.hpp"](../blob/master/source/compute_flow.hpp)
 
-`tarsier::ComputeFlow` evaluates the optical flow.
+`tarsier::compute_flow` evaluates the optical flow.
 
 ```cpp
 namespace tarsier {
-    template <
-        typename Event,
-        typename FlowEvent,
-        std::size_t width,
-        std::size_t height,
-        std::size_t window,
-        std::size_t numberOfMostRecentEvents,
-        uint64_t lifespan,
-        typename FlowEventFromEvent,
-        typename HandleFlowEvent
-    >
-    class ComputeFlow {
+    template <typename Event, typename Flow, typename EventToFlow, typename HandleFlow>
+    class compute_flow {
         public:
-            ComputeFlow(FlowEventFromEvent flowEventFromEvent, HandleFlowEvent handleFlowEvent);
+        compute_flow(
+            uint16_t width,
+            uint16_t height,
+            uint16_t spatial_window,
+            uint64_t temporal_window,
+            std::size_t minimum_number_of_events,
+            EventToFlow event_to_flow,
+            HandleFlow handle_flow);
 
             /// operator() handles an event.
             virtual void operator()(Event event);
