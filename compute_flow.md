@@ -16,8 +16,8 @@ namespace tarsier {
             EventToFlow event_to_flow,
             HandleFlow handle_flow);
 
-            /// operator() handles an event.
-            virtual void operator()(Event event);
+        /// operator() handles an event.
+        virtual void operator()(Event event);
     };
 }
 ```
