@@ -17,7 +17,7 @@ namespace tarsier {
 ```
 
 - `Event` is the input type.
-- `HandleEventCallbacks` is any number of event handlers. The expression `handle_event(event)`, where `event` is an `Event` object, must be valid for each callback.
+- `handle_event_callbacks` is any number of event handlers. The expression `handle_event(event)`, where `event` is an `Event` object, must be valid for each callback.
 
 `Event` must be specified when using `make_replicate`:
 
