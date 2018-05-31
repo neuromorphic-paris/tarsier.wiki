@@ -19,28 +19,18 @@ namespace tarsier {
 - The expression `event_to_converted_event(event)`, where `event` is an `Event` object and `x` and `y` are floats, must be valid and return a type compatible with `handle_converted_event`.
 - The expression `handle_converted_event(converted_event)`, where `converted_event` is returned by `event_to_converted_event`, must be valid.
 
-`Event` and `Activity` must be specified when using `make_compute_activity`:
+`Event` must be specified when using `make_convert`:
 
 ```cpp
-struct event {
-    uint16_t x;
-    uint16_t y;
-};
+struct event {};
 
-struct activity {
-    uint16_t x;
-    uint16_t y;
-    float value;
-};
+struct converted_event {};
 
-auto compute_activity = tarsier::make_compute_activity<event, activity>(
-    320,
-    240,
-    1e6
-    [](event event, float value) -> activity {
-        return {event.x, event.y, value};
+auto compute_activity = tarsier::make_convert<event>(
+    [](event event) -> converted_event {
+        return {};
     },
-    [](activity activity) {
-        // do something with activity
+    [](converted_event converted_event) {
+        // do something with converted_event
     });
 ```
