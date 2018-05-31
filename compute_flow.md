@@ -22,39 +22,35 @@ namespace tarsier {
 }
 ```
 
-- `Event` is the input type. It must have at least the properties `x`, `y` and `timestamp`.
-- `FlowEvent` is the output type.
-- `width` is the pixel array width. As an example, if `x` is in the range `[0, 303]`, `width`must be `304`.
-- `height` is the pixel array height. As an example, if `y` is in the range `[0, 239]`, `width`must be `240`.
-- `window` is the half-length of the edges of the square window used to fit a plane in the algorithm. If `window` is `2`, then the actual window will be a 5-by-5 pixels square.
-- `numberOfMostRecentEvents` is the number of events within the window used to actually fit the plane. If more events are present in the window, only the most recent are used. If less events are present, the flow is not calculated. Only events that happened less than `lifespan` seconds ago are taken into account.
-- `lifespan` is the oldest an event can be to be used in a flow calculation. `lifespan` is expressed in microseconds.
-- `FlowEventFromEvent` creates a flow event from an event and the speeds alongside the x and y axis in pixels per microsecond. The expression `flowEventFromEvent(Event event, double vx, double vy)` must be valid and return a `FlowEvent`.
-- `HandleFlowEvent` is the event handler. The expression `handleFlowEvent(flowEvent)`, where `flowEvent` is a `FlowEvent`, must be valid.
+- `Event` is the input type. It must have at least the properties `x`, `y` and `t`.
+- `Activity` is the output type.
+- The expression `event_to_activity(event, x, y)`, where `event` is an `Event` object and `x` and `y` are floats, must be valid and return an `Activity` object.
+- The expression `handle_activity(activity)`, where `activity` is a `Activity` object, must be valid.
+- `width` and `height` are the maximum `x` and `y` coordinates plus one (if `x` is in the integer range `[0, 319]`, width must be `320`).
+- `decay` is the activity's exponential decay.
 
-`Event` and `FlowEvent` must be specified when using `make_computeFlow`:
+`Event` and `Activity` must be specified when using `make_compute_activity`:
 
 ```cpp
-struct Event {
-    std::size_t x;
-    std::size_t y;
-    uint64_t timestamp;
+struct event {
+    uint16_t x;
+    uint16_t y;
 };
 
-struct FlowEvent {
-    std::size_t x;
-    std::size_t y;
-    uint64_t timestamp;
-    double vx;
-    double vy;
+struct activity {
+    uint16_t x;
+    uint16_t y;
+    float value;
 };
 
-auto computeFlow = make_computeFlow<Event, FlowEvent, 304, 240, 2, 15, 1000000>(
-    [](Event event, double vx, double vy) {
-        return FlowEvent{event.x, event.y, event.timestamp, vx, vy};
+auto compute_activity = tarsier::make_compute_activity<event, activity>(
+    320,
+    240,
+    1e6
+    [](event event, float value) -> activity {
+        return {event.x, event.y, value};
     },
-    [](FlowEvent flowEvent) {
-        // do something with flowEvent
-    }
-);
+    [](activity activity) {
+        // do something with activity
+    });
 ```
