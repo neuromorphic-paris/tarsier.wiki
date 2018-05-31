@@ -16,8 +16,8 @@ namespace tarsier {
 ```
 
 - `Event` is the input type.
-- the expression `event_to_converted_event(event)`, where `event` is an `Event` object and `x` and `y` are floats, must be valid and return a type compatible with `handle_converted_event`.
-- the expression `handle_converted_event(converted_event)`, where `converted_event` is returned by `event_to_converted_event`, must be valid.
+- The expression `event_to_converted_event(event)`, where `event` is an `Event` object and `x` and `y` are floats, must be valid and return a type compatible with `handle_converted_event`.
+- The expression `handle_converted_event(converted_event)`, where `converted_event` is returned by `event_to_converted_event`, must be valid.
 
 `Event` must be specified when using `make_convert`:
 
