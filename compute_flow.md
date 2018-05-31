@@ -22,7 +22,7 @@ namespace tarsier {
 }
 ```
 
-- `Event` is the input type. It must have at least the properties `x`, `y` and `t`.
+- `Event` is the input type. It must have at least the properties `t`, `x` and `y`.
 - `Flow` is the output type.
 - The expression `event_to_flow(event, vx, vy)`, where `event` is an `Event` object and `vx` and `vy` are floats, must be valid and return a `Flow` object.
 - The expression `handle_flow(flow)`, where `flow` is a `Flow` object, must be valid.
