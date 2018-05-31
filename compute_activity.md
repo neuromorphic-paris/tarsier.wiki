@@ -43,7 +43,7 @@ struct activity {
 auto compute_activity = tarsier::make_compute_activity<event, activity>(
     320,
     240,
-    1e6
+    1e6,
     [](event event, float value) -> activity {
         return {event.x, event.y, value};
     },
