@@ -6,7 +6,7 @@
 
 ## the handler class
 
-The Tarsier library's event handlers are template classes with the following parameters (in that order for consistency):
+Tarsier event handlers are template classes with the following parameters:
 
 1. The input type(s)
 2. The output type(s) (only the ones different from the input types)
