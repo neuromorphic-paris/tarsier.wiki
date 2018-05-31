@@ -17,7 +17,7 @@ namespace tarsier {
 
 - `Event` is the input type. It must have at least the properties `x`, `y` and `t`.
 - The expression `handle_event(event)`, where `event` is an `Event` object, must be valid.
-- `width` and `height` are the maximum `x` and `y` coordinates plus one (if `x` is in the integer range `[0, 319]`, `width` must be `320`).
+- `width` and `height` are the maximum x and y coordinates plus one (if `x` is in the integer range `[0, 319]`, `width` must be `320`).
 - `temporal_window` is the oldest an event can be to validate a neighboring one.
 
 `Event` must be specified when using `make_mask_isolated`:
