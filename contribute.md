@@ -1,15 +1,15 @@
-1. [Git workflow](#git-workflow)
-2. [Introduction to meta-programing](#introduction-to-meta-programing)
-  1. [Problem](#problem)
+1. [git workflow](#git-workflow)
+2. [introduction to meta-programing](#introduction-to-meta-programing)
+  1. [problem](#problem)
   2. [c++ templates](#c-templates)
-3. [Create a Tarsier handler](#create-a-tarsier-handler)
-  1. [Write the handler class](#write-the-handler-class)
-  2. [Write the make_ function](#write-the-make-function)
-4. [Associate a handler with a test](#associate-a-handler-with-a-test)
+3. [create a Tarsier handler](#create-a-tarsier-handler)
+  1. [write the handler class](#write-the-handler-class)
+  2. [write the make_ function](#write-the-make-function)
+4. [associate a handler with a test](#associate-a-handler-with-a-test)
 
 ---
 
-## Git workflow
+## git workflow
 
 If you are willing to add an event handler to Tarsier so that other people can use your work, here is the recommended workflow:
   1. Create a branch from master named after the feature you plan on adding.
@@ -19,9 +19,9 @@ If you are willing to add an event handler to Tarsier so that other people can u
 
 Tarsier provides uncompiled headers. Therefore, even if a new handler has compatibility problems with a given platform, it won't prevent the other headers from working on that platform.
 
-## Introduction to meta-programing
+## introduction to meta-programing
 
-### Problem
+### problem
 
 Let's consider the following programming problem: how to create an ordered, resizable container in c++ (basically, the `std::vector` class)?
 A very basic version of this container would look like:
@@ -157,13 +157,13 @@ Some importants considerations for template meta-programing:
   - Two classes derived from a common template have nothing in common (`std::vector<int>` and `std::vector<char>` are as different as `std::vector<int>` and `std::string`).
   - The body of template classes and functions must be written in the header.
 
-## Create a Tarsier handler
+## create a Tarsier handler
 
 Tarsier handlers are held in the *source* folder. They use the *.hpp* extension.
 
 Every class and function definition must be wrapped in the `tarsier` namespace.
 
-### Write the handler class
+### write the handler class
 
 The Tarsier library's event handlers are template classes with the following parameters (in that order for consistency):
   1. The input type(s)
@@ -271,7 +271,7 @@ namespace tarsier {
 
 Notice that there is no `.cpp` file associated with this header: all the class' elements are defined in one file. Some IDEs generate documentation when `///` are used for comment sections, so it is a good idea to use them.
 
-### Write the make_ function
+### write the make_ function
 
 A class template requires all its parameters to be explicitly provided. This is a problem when using lambda functions: since their type is complex, it is hard to use them with Tarsier classes. Therefore, a function template is associated with each class, since function templates can deduce their template parameters from their function arguments. 
 
@@ -311,7 +311,7 @@ auto example = make_example([](Event event) {
 
 For consistency, the function's name is always the same as the class's name prefixed with `make_`. It is defined in the same file as the associated class. [stitch.hpp](../blob/master/source/stitch.hpp) contains an example of a more complex `make_` function.
 
-## Associate a handler with a test
+## associate a handler with a test
 
 Since templates do not actually define anything, they will not raise compilation errors unless used. Therefore, it is really important to associate each Tarsier handler with a test, to avoid syntax errors. Moreover, the test validates the handler behavior.
 
