@@ -25,4 +25,8 @@ There are no `.cpp` files associated with the Tarsier headers: all the classes' 
 
 ## the make function
 
+In order to use lambda functions as callbacks, the template class parameters must be deduced from the constructor arguments. Such a deduction is not allowed by the C++ standard (until [C++17](https://en.wikipedia.org/wiki/C%2B%2B17)). To support earlier C++ versions, each Tarsier handler class is associated with a make function, which handles template parameters deduction. The make function must have the same parameters as the constructor, and must forward the template-dependent arguments using `std::forward`.
+
 ## generate a template
+
+Writing the make function implies a lot of code duplication. To ease the process, Tarsier provides a template generator. 
