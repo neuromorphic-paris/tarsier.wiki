@@ -26,7 +26,7 @@ namespace tarsier {
 - `Flow` is the output type.
 - The expression `event_to_flow(event, vx, vy)`, where `event` is an `Event` object and `vx` and `vy` are floats, must be valid and return a `Flow` object.
 - The expression `handle_flow(flow)`, where `flow` is a `Flow` object, must be valid.
-- `width` and `height` are the maximum `x` and `y` coordinates plus one (if `x` is in the integer range `[0, 319]`, `width` must be `320`).
+- `width` and `height` are the maximum x and y coordinates plus one (if `x` is in the integer range `[0, 319]`, `width` must be `320`).
 - `spatial_window` is the radius used to select event that participate in a flow computation (if `spatial_window` is `2`, a `5 x 5` pixel area is used).
 - `temporal_window` is the oldest an event can be to participate in a flow computation.
 
