@@ -2,152 +2,72 @@ In header ["../third_party/tarsier/source/track_blob.hpp"](../blob/master/source
 
 Implemented from [Asynchronous Event-Based Multikernel Algorithm for High-Speed Visual Features Tracking, Lagorce et Al.](https://doi.org/10.1109/TNNLS.2014.2352401).
 
-`tarsier::TrackBlobs` tracks the incoming events with gaussian blobs. It generates `tarsier::Blob` objects, defined as:
+`tarsier::track_blob` averages the incoming events with a gaussian blob.
 
 ```cpp
 namespace tarsier {
-
-    /// Blob represents a tracked gaussian blob.
-    struct Blob {
-
-        /// x is the gaussian blob center's x coordinate.
-        double x;
-
-        /// y is the gaussian blob center's y coordinate.
-        double y;
-
-        /// squaredSigmaX is the variance along the x axis.
-        double squaredSigmaX;
-        
-        /// sigmaXY is the covariance of the x and y axis.
-        double sigmaXY;
-        
-        /// squaredSigmaY is the variance along the y axis.
-        double squaredSigmaY;
-    };
-}
-```
-
-The class `tarsier::TrackBlobs` is defined as:
-
-```cpp
-namespace tarsier {
-    template <
-        typename Event,
-        typename HandlePromotedBlob,
-        typename HandleUpdatedBlob,
-        typename HandleDemotedBlob,
-        typename HandlePromotedHiddenBlob,
-        typename HandleUpdatedHiddenBlob,
-        typename HandleDemotedHiddenBlob,
-        typename HandleDeletedBlob
-    >
-    class TrackBlobs {
+    /// track_blob averages the incoming events with a gaussian blob.
+    template <typename Event, typename Blob, typename EventToBlob, typename HandleBlob>
+    class track_blob {
         public:
-            TrackBlobs(
-                std::vector<Blob> initialBlobs,
-                double activityDecay,
-                double minimumProbability,
-                double promotionActivity,
-                double deletionActivity,
-                double meanInertia,
-                double covarianceInertia,
-                double repulsionStrength,
-                double repulsionLength,
-                double attractionStrength,
-                double attractionResetDistance,
-                std::size_t pairwiseCalculationsToSkip,
-                HandlePromotedBlob handlePromotedBlob,
-                HandleUpdatedBlob handleUpdatedBlob,
-                HandleDemotedBlob handleDemotedBlob,
-                HandlePromotedHiddenBlob handlePromotedHiddenBlob,
-                HandleUpdatedHiddenBlob handleUpdatedHiddenBlob,
-                HandleDemotedHiddenBlob handleDemotedHiddenBlob,
-                HandleDeletedBlob handleDeletedBlob
-            );
+        track_blob(
+            float x,
+            float y,
+            float sigma_x_squared,
+            float sigma_xy,
+            float sigma_y_squared,
+            float position_inertia,
+            float variance_inertia,
+            EventToBlob event_to_blob,
+            HandleBlob handle_blob);
 
-            /// operator() handles an event.
-            virtual void operator()(Event event);
+        /// operator() handles an event.
+        virtual void operator()(Event event);
     }
 }
 ```
 
-- `Event` is the input type. It must have at least the properties `x`, `y` and `timestamp`.
-- `HandlePromotedBlob` handles a blob created on the visible layer or moved from the hidden layer to the visible layer. The expression `handlePromotedBlob(id, blob)`, where `id` is a unique number identifying the blob and blob a `tarsier::Blob`, must be valid.
-- `HandleUpdatedBlob` handles a change in a visible blob. The expression `handleUpdatedBlob(id, blob)`, where `id` is a unique number identifying the blob and blob a `tarsier::Blob`, must be valid.
-- `HandleDemotedBlob` handles a blob moved from the visible layer to the hidden layer. The expression `handleDemotedBlob(id, blob)`, where `id` is a unique number identifying the blob and blob a `tarsier::Blob`, must be valid.
-- `HandlePromotedHiddenBlob` handles a blob created on the hidden layer or moved from the visible layer to the hidden layer. The expression `handlePromotedHiddenBlob(id, blob)`, where `id` is a unique number identifying the blob and blob a `tarsier::Blob`, must be valid.
-- `HandleUpdatedHiddenBlob` handles a change in a hidden blob. The expression `handleUpdatedHiddenBlob(id, blob)`, where `id` is a unique number identifying the blob and blob a `tarsier::Blob`, must be valid.
-- `HandleDemotedHiddenBlob` handles a blob moved from the hidden layer to the visible layer. The expression `handleDemotedHiddenBlob(id, blob)`, where `id` is a unique number identifying the blob and blob a `tarsier::Blob`, must be valid.
-- `HandleDeletedBlob` handles a blob removed from any layer. The expression `handleDeletedBlob(id, blob)`, where `id` is a unique number identifying the blob and blob a `tarsier::Blob`, must be valid.
-- `initialBlobs` contains the initial trackers, that will be used as generators for active trackers.
-- `activityDecay` is the  activity decay time constant.
-- `minimumProbability` is the smallest score an event must have to update a tracker. 
-- `promotionActivity` is the activity over which a tracker is on the visible layer.
-- `deletionActivity` is the activity below which a tracker is deleted.
-- `meanInertia` is the update factor for the tracker mean.
-- `covarianceInertia` is the update factor for the tracker covariance matrix.
-- `repulsionStrength` is the multiplicative constant in the repulsion strength between two trackers.
-- `repulsionLength` is the exponential constant in the repulsion strength between two trackers.
-- `attractionStrength` is the multiplicative constant in the attraction strength between a tracker generator and its original position.
-- `attractionResetDistance` is the distance from its original position over which a tracker generator is reset.
-- `pairwiseCalculationsToSkip` is the number of events received between two computations of pairwise forces (repulsion and attraction). Since these forces are expressed as moves without consideration for time, increasing the `pairwiseCalculationsToSkip` will reduce the forces impacts. To get a similar behavior regardless the `pairwiseCalculationsToSkip`, one must adapt `repulsionStrength` and `attractionStrength`.
+- `Event` is the input type. It must have at least the properties `t`, `x` and `y`.
+- `Blob` is the output type.
+- The expression `event_to_blob(event, x, y, sigma_x_squared, sigma_xy, sigma_y_squared)`, where `event` is an `Event` object and `x`, `y`, `sigma_x_squared`, `sigma_xy` and `sigma_y_squared` are floats, must be valid and return a `Blob` object.
+- The expression `handle_blob(blob)`, where `blob` is a `Blob` object, must be valid.
+- `x` and `y` are the initial coordinates of the blob center.
+- `sigma_x_squared` is the initial variance for the x coordinate.
+- `sigma_xy` is the initial covariance.
+- `sigma_y_squared` is the initial variance for the y coordinate.
+- `position_inertia` must be in the range [0, 1]. The smaller it is, the more the blob position changes with each event.
+- `variance_inertia` must be in the range [0, 1]. The smaller it is, the more the blob variance changes with each event.
 
-`Event` must be specified when using `make_trackBlobs`:
+`Event` and `Blob` must be specified when using `make_track_blob`:
 
 ```cpp
-struct Event {
-    std::size_t x;
-    std::size_t y;
-    uint64_t timestamp;
+struct event {
+    uint64_t t;
+    uint16_t x;
+    uint16_t y;
 };
 
-auto trackBlobs = tarsier::make_trackBlobs<Event>(
-    {
-        tarsier::Blob{38 * 1, 40 * 1, 250, 0, 250},
-        tarsier::Blob{38 * 3, 40 * 1, 250, 0, 250},
-        tarsier::Blob{38 * 5, 40 * 1, 250, 0, 250},
-        tarsier::Blob{38 * 7, 40 * 1, 250, 0, 250},
-        tarsier::Blob{38 * 1, 40 * 3, 250, 0, 250},
-        tarsier::Blob{38 * 3, 40 * 3, 250, 0, 250},
-        tarsier::Blob{38 * 5, 40 * 3, 250, 0, 250},
-        tarsier::Blob{38 * 7, 40 * 3, 250, 0, 250},
-        tarsier::Blob{38 * 1, 40 * 5, 250, 0, 250},
-        tarsier::Blob{38 * 3, 40 * 5, 250, 0, 250},
-        tarsier::Blob{38 * 5, 40 * 5, 250, 0, 250},
-        tarsier::Blob{38 * 7, 40 * 5, 250, 0, 250},
+struct blob {
+    float x;
+    float y;
+    float sigma_x_squared;
+    float sigma_xy;
+    float sigma_y_squared;
+};
+
+auto track_blob = tarsier::make_track_blobs<event, blob>(
+    160,
+    120,
+    100,
+    0,
+    100,
+    0.9,
+    0.9,
+    [](event event, x, y, sigma_x_squared, sigma_xy, sigma_y_squared) -> blob {
+        return {x, y, sigma_x_squared, sigma_xy, sigma_y_squared};
     },
-      1e5, // activityDecay
-        0, // minimumProbability
-        1, // promotionActivity
-      0.1, // deletionActivity
-     0.99, // meanInertia
-     0.99, // covarianceInertia
-        1, // repulsionStrength
-       20, // repulsionLength
-     0.05, // attractionStrength
-      100, // attractionResetDistance
-    10000, // pairwiseCalculationsToSkip
-    [](std::size_t id, tarsier::Blob blob) {
-        // do something with blob (created on the visible layer or promoted to the visible layer)
-    },
-    [](std::size_t id, tarsier::Blob blob) {
-        // do something with blob (updated, already on the visible layer)
-    },
-    [](std::size_t id, tarsier::Blob blob) {
-        // do something with blob (demoted to the hidden layer)
-    },
-    [](std::size_t id, tarsier::Blob blob) {
-        // do something with blob (created on the hidden layer or promoted to the hidden layer)
-    },
-    [](std::size_t id, tarsier::Blob blob) {
-        // do something with blob (updated, already on the hidden layer)
-    },
-    [](std::size_t id, tarsier::Blob blob) {
-        // do something with blob (demoted to the visible layer)
-    },
-    [](std::size_t id, tarsier::Blob blob) {
-        // do something with blob (deleted)
+    [](blob blob) {
+        // do something with blob
     }
 );
 ```
