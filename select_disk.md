@@ -7,31 +7,33 @@ The class is defined as:
 ```cpp
 namespace tarsier {
     template <typename Event, typename HandleEvent>
-    class SelectDisk {
+    class select_disk {
         public:
-            SelectDisk(const double& centerX, const double& centerY, const double& radius, HandleEvent handleEvent);
+        select_disk(float x, float y, float radius, HandleEvent handle_event);
 
-            /// operator() handles an event.
-            virtual void operator()(Event event);
+        /// operator() handles an event.
+        virtual void operator()(event event);
     };
 }
 ```
 
 - `Event` is the input type. It must have at least the properties `x` and `y`.
-- `HandleEvent` is the event handler. The expression `handleEvent(event)`, where `event` is an `Event`, must be valid.
-- `centerX` is the disk center's x coordinate.
-- `centerY` is the disk center's y coordinate.
-- `radius` is the disk radius.
+- The expression `handle_event(event)`, where `event` is an `Event` object, must be valid.
+- `x` and `y` are the disk coordinates.
+- `radius` is the disk radius in pixels.
 
-`Event` must be specified when using `make_selectDisk`:
+`Event` must be specified when using `make_select_disk`:
 
 ```cpp
-struct Event {
-    std::size_t x;
-    std::size_t y;
+struct event {
+    uint16_t x;
+    uint16_t y;
 };
 
-auto selectDisk = tarsier::make_selectDisk<Event>(152, 120, 100, [](Event event) {
-    // do something with event
-});
+auto select_disk = tarsier::make_select_disk<event>(
+    160,
+    120,
+    [](event event) {
+        // do something with event
+    });
 ```
