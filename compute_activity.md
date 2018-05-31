@@ -1,17 +1,21 @@
 In header ["../third_party/tarsier/source/compute_activity.hpp"](../blob/master/source/compute_activity.hpp)
 
-`tarsier::compute_activity` calculates the overal activity
+`tarsier::compute_activity` evaluates the activity at each pixel, using an exponential decay.
 
 ```cpp
-namespace tarsier {
-  template <typename Event, typename ActivityEvent, uint64_t lifespan,
-  typename ActivityEventFromEvent, typename HandleActivityEvent>
-  class ComputeActivity {
-  public:
-    ComputeActivity(ActivityEventFromEvent activityEventFromEvent, HandleActivityEvent handleActivityEvent)
-      /// operator() handles an event.
-      virtual void operator()(Event event);
-  };
+template <typename Event, typename Activity, typename EventToActivity, typename HandleActivity>
+    class compute_activity {
+        public:
+        compute_activity(
+            uint16_t width,
+            uint16_t height,
+            uint64_t decay,
+            EventToActivity event_to_activity,
+            HandleActivity handle_activity);
+
+        /// operator() handles an event.
+        virtual void operator()(Event event);
+    };
 }
 ```
 
