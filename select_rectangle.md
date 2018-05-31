@@ -9,8 +9,8 @@ namespace tarsier {
         public:
         select_rectangle(uint16_t left, uint16_t bottom, uint16_t width, uint16_t height, HandleEvent handle_event);
 
-            /// operator() handles an event.
-            virtual void operator()(Event event);
+        /// operator() handles an event.
+        virtual void operator()(Event event);
     };
 }
 ```
@@ -32,6 +32,8 @@ struct event {
 };
 
 auto select_rectangle = tarsier::make_select_rectangle<event>(
+    110,
+    70,
     100,
     100,
     [](event event) {
