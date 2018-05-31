@@ -4,7 +4,7 @@
 
 ---
 
-## the handle class
+## the handler class
 
 The Tarsier library's event handlers are template classes with the following parameters (in that order for consistency):
 
