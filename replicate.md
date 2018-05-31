@@ -9,7 +9,6 @@ namespace tarsier {
         public:
         replicate(HandleEventCallbacks... handle_event_callbacks)
         
-
         /// operator() handles an event.
         virtual void operator()(Event event);
     };
