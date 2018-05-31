@@ -1,56 +1,53 @@
 In header ["../third_party/tarsier/source/average_position.hpp"](../blob/master/source/average_position.hpp)
 
-`tarsier::AveragePosition` calculates the average position of the given events. An exponential event-wise decay is used as weight. It generates `tarsier::Position` objects, defined as:
+`tarsier::average_position` calculates the average position of the given events. An exponential event-wise decay is used as weight.
 
 ```cpp
 namespace tarsier {
-
-    /// Position represents a position in pixel coordinates.
-    struct Position {
-
-        /// x represents the coordinate of the flow on the sensor grid alongside the horizontal axis.
-        /// x is 0 on the left, and increases from left to right.
-        double x;
-
-        /// y represents the coordinate of the flow on the sensor grid alongside the vertical axis.
-        /// y is 0 on the bottom, and increases bottom to top.
-        double y;
-    };
-}
-```
-
-The class `tarsier::AveragePostion` is defined as:
-
-```cpp
-namespace tarsier {
-
-    /// AveragePosition calculates the average position of the given events.
-    /// An exponential event-wise decay is used as weight.
-    template <typename Event, typename HandlePosition>
-    class AveragePosition {
+    template <typename Event, typename Position, typename EventToPosition, typename HandlePosition>
+    class average_position {
         public:
-            AveragePosition(double inertia, std::size_t eventsToReceive, HandlePosition handlePosition);
+        average_position(
+            float x,
+            float y,
+            float inertia,
+            EventToPosition event_to_position,
+            HandlePosition handle_position);
 
-            /// operator() handles an event.
-            virtual void operator()(Event event);
+        /// operator() handles an event.
+        virtual void operator()(Event event);
     };
 }
 ```
 
 - `Event` is the input type. It must have at least the properties `x` and `y`.
-- `HandlePosition` is the position handler. The expression `handlePosition(position)`, where `position` is a `tarsier::Position`, must be valid.
-- `inertia` must be in the range [0, 1]. The mean position's components are updated with the rule `newComponent = inertia * oldComponent + (1 - inertia) * eventComponent`.
-- `eventsToReceive` is the number of events that must be received before the first position is dispatched. It allows for a better initialization.
+- `Position` is the output type.
+- The expression `event_to_position(event, x, y)`, where `event` is an `Event` object and `x` and `y` are floats, must be valid and return a `Position` object.
+- The expression `handle_position(position)`, where `position` is a `Position` object, must be valid.
+- `x` and `y` are the initial averaged coordinates.
+- `inertia` must be in the range `[0, 1]`. The mean position's coordinates are updated with the rule `new_coordinate = inertia * old_coordinate + (1 - inertia) * event_coordinate`.
 
-`Event` must be specified when using `make_averagePosition`:
+`Event` and `Position` must be specified when using `make_average_position`:
 
 ```cpp
-struct Event {
-    std::size_t x;
-    std::size_t y;
+struct event {
+    uint16_t x;
+    uint16_t y;
 };
 
-auto averagePosition = tarsier::make_averagePosition<Event>(0.5, 10, [](tarsier::Position position) {
-    // do something with position
-});
+struct position {
+    float x;
+    float y;
+};
+
+auto average_position = tarsier::make_average_position<event, position>(
+    160,
+    120,
+    0.9, 
+    [](event event, float x, float y) -> position {
+        return {x, y};
+    },
+    [](position position) {
+        // do something with position
+    });
 ```
