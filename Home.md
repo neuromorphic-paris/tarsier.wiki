@@ -18,4 +18,4 @@ The following pages contain the documentation, meant for advanced users looking 
 - [[shift_x]]
 - [[shift_y]]
 - [[stitch]]
-- [[track_blobs]]
+- [[track_blob]]
