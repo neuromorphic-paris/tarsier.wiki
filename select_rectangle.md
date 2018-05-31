@@ -1,6 +1,6 @@
 In header ["../third_party/tarsier/source/select_rectangle.hpp"](../blob/master/source/select_rectangle.hpp)
 
-`tarsier::select_rectangle` propagates only the events within the specified rectangular window.
+`tarsier::select_rectangle` propagates only the events within the given rectangular window.
 
 ```cpp
 namespace tarsier {
