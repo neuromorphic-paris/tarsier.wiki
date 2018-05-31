@@ -1,13 +1,13 @@
 In header ["../third_party/tarsier/source/mirror_y.hpp"](../blob/master/source/mirror_y.hpp)
 
-`tarsier::MirrorY` reflects the event's `y` property in a horizontal axis.
+`tarsier::mirror_y` inverts the y coordinate.
 
 ```cpp
 namespace tarsier {
-    template <typename Event, std::size_t height,typename HandleEvent>
-    class MirrorY {
+    template <typename Event, typename HandleEvent>
+    class mirror_y {
         public:
-            MirrorY(HandleEvent handleEvent);
+        mirror_x(uint16_t height, HandleEvent handle_event)
 
             /// operator() handles an event.
             virtual void operator()(Event event);
@@ -15,18 +15,20 @@ namespace tarsier {
 }
 ```
 
-- `Event` is the input type. It must have at least the property `y`.
-- `height` is the highest `y` possible plus one. As an example, if `y` is in the range `[0, 239]`, then `height` must be `240`.
-- `HandlEvent` is the event handler. The expression `handleEvent(event)`, where `event` is an `Event`, must be valid.
+- `Event` is the input type. It must have at least the property `x`.
+- The expression `handle_event(event)`, where `event` is an `Event` object, must be valid.
+- `height` is the maximum `y` coordinate plus one (if `y` is in the integer range `[0, 239]`, `height` must be `320`).
 
-`Event` must be specified when using `make_mirrorY`:
+`Event` must be specified when using `make_mirror_y`:
 
 ```cpp
-struct Event {
-    std::size_t y;
+struct event {
+    uint16_t y;
 };
 
-auto mirrorY = tarsier::make_mirrorY<Event, 240>([](Event event) {
-    // do something with event
-});
+auto make_mirror_y = tarsier::make_mirror_y<event>(
+    239,
+    [](event event) {
+        // do something with event
+    });
 ```
