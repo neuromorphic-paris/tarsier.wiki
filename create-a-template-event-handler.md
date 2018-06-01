@@ -60,10 +60,10 @@ The configuration file must contain a single JSON object with the following fiel
 - `name` (string) is the event handler's class name (by convention, it should be a verb or action).
 - `description` (array of strings) contains the comment lines preceding the class definition.
 - `template_parameters` (array of objects) list the class's template parameters. Each object has the following fields:
-  - `name` (string) is the parameter name (by convention, it should start with an upper case letter).
+  - `name` (string) is the parameter name (by convention, it should use CamelCase).
   - `type` (string) is the parameter type (generally `typename` or a union / integer type).
 - `parameters` (array of objects) list the constructor's parameters. Each object has the following fields:
-  - `name` (string) is the parameter name (by convention, it should start with a lower case letter).
+  - `name` (string) is the parameter name (by convention, it should use snake_case).
   - `type` (string) is the parameter type.
   - `store` (string) determines if and how the parameter is bound to a class member. It must be either `no`, `mutable`, `constant` or `forward`.
     - `no` does not create an associated class member.
