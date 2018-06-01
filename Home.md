@@ -1,7 +1,7 @@
 The following pages contain user guides that are recommended as a starting point to understand the library:
 
-- [[create a template event handler]]
 - [[contribute]]
+- [[create a template event handler]]
 
 The following pages contain the documentation, meant for advanced users looking for specific information:
 
