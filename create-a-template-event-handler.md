@@ -49,7 +49,7 @@ Writing the make function implies a lot of code duplication. To ease the process
         {"name": "y", "type": "float", "store": "mutable"},
         {"name": "inertia", "type": "float", "store": "constant"},
         {"name": "event_to_position", "type": "EventToPosition", "store": "forward"},
-        {"name": "handle_position", "type": "HandlePosition", "store": "forward"},
+        {"name": "handle_position", "type": "HandlePosition", "store": "forward"}
     ],
     "input": {"name": "event", "type": "Event"}
 }
