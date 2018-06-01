@@ -2,10 +2,6 @@
 2. [introduction to meta-programing](#introduction-to-meta-programing)
   1. [problem](#problem)
   2. [c++ templates](#c-templates)
-3. [create a Tarsier handler](#create-a-tarsier-handler)
-  1. [write the handler class](#write-the-handler-class)
-  2. [write the make_ function](#write-the-make-function)
-4. [associate a handler with a test](#associate-a-handler-with-a-test)
 
 ---
 
