@@ -9,6 +9,7 @@ The following pages contain the documentation, meant for advanced users looking 
 - [[compute_activity]]
 - [[compute_flow]]
 - [[convert]]
+- [[hash]]
 - [[mask_isolated]]
 - [[mirror_x]]
 - [[mirror_y]]
