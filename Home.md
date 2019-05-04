@@ -1,3 +1,5 @@
+Check out the [tutorials](https://github.com/neuromorphic-paris/tutorials) if you are new to the framework.
+
 The following pages contain user guides that are recommended as a starting point to understand the library:
 
 - [[contribute]]
