@@ -1,6 +1,6 @@
 In header ["../third_party/tarsier/source/track_blob.hpp"](../blob/master/source/track_blob.hpp)
 
-Implemented from [Asynchronous Event-Based Multikernel Algorithm for High-Speed Visual Features Tracking, Lagorce et Al.](https://doi.org/10.1109/TNNLS.2014.2352401).
+Adapted from [Asynchronous Event-Based Multikernel Algorithm for High-Speed Visual Features Tracking, Lagorce et Al.](https://doi.org/10.1109/TNNLS.2014.2352401).
 
 `tarsier::track_blob` averages the incoming events with a gaussian blob.
 
