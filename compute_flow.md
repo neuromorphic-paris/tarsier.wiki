@@ -1,5 +1,7 @@
 In header ["../third_party/tarsier/source/compute_flow.hpp"](../blob/master/source/compute_flow.hpp)
 
+Adapted from [Asynchronous frameless event-based optical flow, Bensoman et al.](https://doi.org/10.1016/j.neunet.2011.11.001)
+
 `tarsier::compute_flow` evaluates the optical flow.
 
 ```cpp
